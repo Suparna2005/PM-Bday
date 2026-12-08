@@ -1202,18 +1202,6 @@ body.mode-2026 .cursor-heart::after { top: 0; left: 6px; }
   pointer-events: none;
 }
 
-.bar-2026-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #ffcccc;
-  background: rgba(12, 0, 0, 0.78);
-  padding: 6px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 0, 0, 0.35);
-}
-
 .bar-2026-right {
   display: flex;
   align-items: center;
@@ -1721,9 +1709,6 @@ body.mode-2026 .cursor-heart::after { top: 0; left: 6px; }
     grid-template-columns: 1fr;
     max-width: 440px;
     margin: 0 auto;
-  }
-  .bar-2026-title {
-    display: none;
   }
 }
 
