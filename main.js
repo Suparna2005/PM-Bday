@@ -14,7 +14,9 @@ import {
   subscribePhotos,
   undoLastDelete
 } from './photoStore.js';
+import { subscribeYears } from './yearsStore.js';
 import { init2027Experience } from './wish2027.js';
+import { initYearlyArchive } from './archiveView.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // ---------- 3D Reversible PM Monogram ----------
@@ -23,7 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pm3dBtn.classList.toggle('is-reversed');
   });
 
-  // ---------- Logo Portrait Studio (View Fullscreen / Change / Upload / Remove) ----------
+  // ---------- Logo Portrait Studio (Full Screen / Change / Upload / Remove) ----------
   const logoMedallionBtn = document.getElementById('logo-medallion-btn');
   const logoImg = document.getElementById('logo-portrait-img');
   const logoFallback = document.getElementById('logo-fallback-monogram');
@@ -124,13 +126,12 @@ document.addEventListener('DOMContentLoaded', () => {
         await logoStudioStage.requestFullscreen();
         return;
       } catch {
-        // Fallback to CSS fullscreen overlay if browser denies fullscreen
+        // Fallback to CSS fullscreen overlay
       }
     }
     logoStudioStage.classList.toggle('is-expanded-fullscreen');
   });
 
-  // Allow clicking the preview stage in CSS fullscreen fallback to exit
   logoStudioStage?.addEventListener('click', (e) => {
     if (e.target === logoStudioStage && logoStudioStage.classList.contains('is-expanded-fullscreen')) {
       logoStudioStage.classList.remove('is-expanded-fullscreen');
@@ -159,39 +160,41 @@ document.addEventListener('DOMContentLoaded', () => {
   const landingPage = document.getElementById('landing-page');
   const exp2026 = document.getElementById('experience-2026');
   const exp2027 = document.getElementById('experience-2027');
+  const expArchive = document.getElementById('experience-archive');
   const ambientDustContainer = document.getElementById('ambient-dust');
   const cursorTrail = document.getElementById('cursor-trail');
 
-  // ---------- Ambient Dust Spawner ----------
-  function createDust() {
-    for (let i = 0; i < 30; i++) {
-      const dust = document.createElement('div');
-      dust.className = 'dust';
-      const size = Math.random() * 4 + 1 + 'px';
-      dust.style.width = size;
-      dust.style.height = size;
-      dust.style.left = Math.random() * 100 + 'vw';
-      dust.style.top = Math.random() * 100 + 'vh';
-      dust.style.animationDelay = Math.random() * 15 + 's';
-      ambientDustContainer.appendChild(dust);
+  // ---------- Gentle Floating Petals Spawner ----------
+  function createFloatingPetals() {
+    if (!ambientDustContainer) return;
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'dust';
+      const size = Math.random() * 6 + 4 + 'px';
+      petal.style.width = size;
+      petal.style.height = size;
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.top = Math.random() * 100 + 'vh';
+      petal.style.animationDelay = Math.random() * 16 + 's';
+      ambientDustContainer.appendChild(petal);
     }
   }
-  createDust();
+  createFloatingPetals();
 
-  // ---------- Heart Cursor Trail & Parallax ----------
+  // ---------- Subtle Parallax & Ink Motes ----------
   document.addEventListener('mousemove', (e) => {
-    const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-    const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+    const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+    const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
     document.documentElement.style.setProperty('--tiltX', `${xAxis}deg`);
     document.documentElement.style.setProperty('--tiltY', `${-yAxis}deg`);
 
-    if (Math.random() > 0.6) {
-      const heart = document.createElement('div');
-      heart.className = 'cursor-heart';
-      heart.style.left = (e.clientX - 5) + 'px';
-      heart.style.top = (e.clientY - 5) + 'px';
-      cursorTrail.appendChild(heart);
-      setTimeout(() => heart.remove(), 800);
+    if (Math.random() > 0.72 && cursorTrail) {
+      const mote = document.createElement('div');
+      mote.className = 'cursor-heart';
+      mote.style.left = (e.clientX - 3) + 'px';
+      mote.style.top = (e.clientY - 3) + 'px';
+      cursorTrail.appendChild(mote);
+      setTimeout(() => mote.remove(), 700);
     }
   });
 
@@ -200,7 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicBtns = [
     document.getElementById('landing-music-btn'),
     document.getElementById('music-btn-2026'),
-    document.getElementById('music-btn-2027')
+    document.getElementById('music-btn-2027'),
+    document.getElementById('music-btn-archive')
   ].filter(Boolean);
 
   function syncMusicButtons() {
@@ -285,11 +289,11 @@ document.addEventListener('DOMContentLoaded', () => {
       previewStrip.classList.add('hidden');
     }
     if (selectedFilesInfo) {
-      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved locally';
+      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved permanently';
     }
     if (savePhotoBtn) {
       savePhotoBtn.disabled = true;
-      savePhotoBtn.textContent = 'Save to Gallery';
+      savePhotoBtn.textContent = 'Save to Album';
     }
   }
 
@@ -312,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (files.length === 0) {
       previewStrip.classList.add('hidden');
-      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved locally';
+      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved permanently';
       savePhotoBtn.disabled = true;
       return;
     }
@@ -343,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       alert(err.message || 'Could not save photo.');
       savePhotoBtn.disabled = false;
-      savePhotoBtn.textContent = 'Save to Gallery';
+      savePhotoBtn.textContent = 'Save to Album';
     }
   });
 
@@ -353,10 +357,56 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === addPhotoModal) closeAddPhotoModal();
   });
 
-  // ---------- Initialize 2027 Experience ----------
+  // ---------- Initialize 2027 Experience & Yearly Archive ----------
   const api2027 = init2027Experience({ openAddPhotoModal, notifyDeleted });
+  const apiArchive = initYearlyArchive({
+    onLaunch2026: () => openYear2026(),
+    onLaunch2027: () => openYear2027()
+  });
 
-  // ---------- 2026 Experience State & Timers ----------
+  // ---------- Dynamic Yearly Memory Timeline ----------
+  const timelineTrack = document.getElementById('timeline-track');
+
+  function renderTimeline(yearsList) {
+    if (!timelineTrack) return;
+    timelineTrack.innerHTML = '';
+
+    yearsList.forEach((yr) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'timeline-node';
+      if (yr.status === 'current') btn.classList.add('is-current');
+      if (yr.status === 'upcoming') btn.classList.add('is-upcoming');
+
+      const statusLabel =
+        yr.status === 'archived'
+          ? 'Open 2026 Book'
+          : yr.status === 'current'
+            ? 'Explore 2027'
+            : yr.status === 'upcoming'
+              ? 'Open in Archive'
+              : 'View Chapter';
+
+      btn.innerHTML = `
+        <span class="timeline-dot" aria-hidden="true"></span>
+        <span class="timeline-year">${yr.year}</span>
+        <span class="timeline-label">${yr.timelineLabel || yr.title}</span>
+        <span class="timeline-status">${statusLabel}</span>
+      `;
+
+      btn.addEventListener('click', () => {
+        if (Number(yr.year) === 2026) openYear2026();
+        else if (Number(yr.year) === 2027) openYear2027();
+        else openArchive(yr.year);
+      });
+
+      timelineTrack.appendChild(btn);
+    });
+  }
+
+  subscribeYears(renderTimeline);
+
+  // ---------- 2026 Vintage Memory Book State & Timers ----------
   const mainText = document.getElementById('main-text');
   const actionBtn = document.getElementById('action-btn');
   const dots = document.getElementById('dots');
@@ -666,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
       actionBtn.innerText = scenes[currentStep].btnState;
       actionBtn.classList.remove('hidden');
       dots.classList.remove('hidden');
-    }, 1800);
+    }, 1600);
   }
 
   actionBtn.addEventListener('click', () => {
@@ -753,17 +803,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---------- View Routing: Landing <-> 2026 <-> 2027 ----------
-  function showLanding() {
+  // ---------- View Routing: Landing <-> 2026 <-> 2027 <-> Archive ----------
+  function showLanding(scrollTargetId = null) {
     is2026Active = false;
     clear2026Timers();
     api2027.onLeave();
 
     exp2026.classList.add('hidden');
     exp2027.classList.add('hidden');
+    expArchive.classList.add('hidden');
     landingPage.classList.remove('hidden');
     ambientDustContainer.style.opacity = '1';
     document.body.className = 'landing-active';
+
+    if (scrollTargetId) {
+      const targetEl = document.getElementById(scrollTargetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -771,27 +830,44 @@ document.addEventListener('DOMContentLoaded', () => {
     api2027.onLeave();
     landingPage.classList.add('hidden');
     exp2027.classList.add('hidden');
+    expArchive.classList.add('hidden');
     exp2026.classList.remove('hidden');
     document.body.className = 'mode-2026';
     start2026Intro();
   }
 
-  function openYear2027() {
+  function openYear2027(initialTab = 'celebration') {
     is2026Active = false;
     clear2026Timers();
     landingPage.classList.add('hidden');
     exp2026.classList.add('hidden');
+    expArchive.classList.add('hidden');
     exp2027.classList.remove('hidden');
-    ambientDustContainer.style.opacity = '0.7';
+    ambientDustContainer.style.opacity = '0.65';
     document.body.className = 'mode-2027';
-    api2027.onEnter();
+    api2027.onEnter(initialTab);
   }
 
+  function openArchive(yearNum = 2027) {
+    is2026Active = false;
+    clear2026Timers();
+    api2027.onLeave();
+    landingPage.classList.add('hidden');
+    exp2026.classList.add('hidden');
+    exp2027.classList.add('hidden');
+    expArchive.classList.remove('hidden');
+    ambientDustContainer.style.opacity = '0.6';
+    document.body.className = 'mode-archive';
+    apiArchive.openYear(yearNum);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Book cards -> open 2026 / 2027
   document.querySelectorAll('[data-open-year]').forEach((card) => {
     const targetYear = card.getAttribute('data-open-year');
     const handler = () => {
       if (targetYear === '2026') openYear2026();
-      if (targetYear === '2027') openYear2027();
+      if (targetYear === '2027') openYear2027('celebration');
     };
     card.addEventListener('click', handler);
     card.addEventListener('keydown', (e) => {
@@ -802,6 +878,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('back-from-2026')?.addEventListener('click', showLanding);
-  document.getElementById('back-from-2027')?.addEventListener('click', showLanding);
+  // Primary navigation bar
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-nav]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const dest = btn.dataset.nav;
+      if (dest === 'home') showLanding('hero-section');
+      else if (dest === 'chapters') showLanding('yearly-chapters');
+      else if (dest === 'about') showLanding('about-journal');
+      else if (dest === 'archive') openArchive(2027);
+    });
+  });
+
+  // Quick Access scrapbook cards
+  document.querySelectorAll('[data-quick-target]').forEach((card) => {
+    card.addEventListener('click', () => {
+      const [yr, tab] = (card.dataset.quickTarget || '').split(':');
+      if (yr === '2027') openYear2027(tab || 'celebration');
+    });
+  });
+
+  // Archive triggers & Back buttons
+  document.getElementById('open-archive-from-timeline')?.addEventListener('click', () => openArchive(2027));
+  document.getElementById('about-open-archive')?.addEventListener('click', () => openArchive(2026));
+  document.getElementById('goto-archive-from-2027')?.addEventListener('click', () => openArchive(2027));
+
+  document.getElementById('back-from-2026')?.addEventListener('click', () => showLanding());
+  document.getElementById('back-from-2027')?.addEventListener('click', () => showLanding());
+  document.getElementById('back-from-archive')?.addEventListener('click', () => showLanding());
 });

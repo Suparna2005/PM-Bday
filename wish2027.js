@@ -20,21 +20,22 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
   let lanternController = null;
 
   function switchTab(tabName) {
+    const target = panels[tabName] ? tabName : 'celebration';
     tabs.forEach((btn) => {
-      const isMatch = btn.dataset.tab === tabName;
+      const isMatch = btn.dataset.tab === target;
       btn.classList.toggle('active', isMatch);
       btn.setAttribute('aria-selected', String(isMatch));
     });
 
     Object.entries(panels).forEach(([key, panel]) => {
       if (!panel) return;
-      panel.classList.toggle('active-panel', key === tabName);
+      panel.classList.toggle('active-panel', key === target);
     });
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (lanternController) {
-      if (tabName === 'lanterns') {
+      if (target === 'lanterns') {
         lanternController.start();
       } else {
         lanternController.stop();
@@ -50,7 +51,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     btn.addEventListener('click', () => switchTab(btn.dataset.nextTab));
   });
 
-  // ---------- 01: Interactive Candle Ritual ----------
+  // ---------- 01: Interactive Brass Candle Ritual ----------
   const igniteBtn = document.getElementById('ignite-candle-btn');
   const gotoLetterBtn = document.getElementById('goto-letter-btn');
   const archFrame = document.getElementById('candle-arch-frame');
@@ -63,12 +64,12 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
         candleLit = true;
         archFrame?.classList.add('is-lit');
         if (candleStatus) {
-          candleStatus.textContent = '2027 flame lit — may every wish bloom into reality ✨';
+          candleStatus.textContent = 'The 2027 candle is lit — may every wish unfold gracefully';
         }
-        igniteBtn.innerHTML = '<span>✨ Celebrate Again</span>';
+        igniteBtn.innerHTML = '<span>Celebrate Again</span>';
         gotoLetterBtn?.classList.remove('hidden');
       }
-      fireGoldConfetti();
+      fireHeritageConfetti();
     });
   }
 
@@ -76,7 +77,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     gotoLetterBtn.addEventListener('click', () => switchTab('letter'));
   }
 
-  // ---------- 02: Wax Seal Letter ----------
+  // ---------- 02: Burgundy Wax Seal Letter ----------
   const breakSealBtn = document.getElementById('break-seal-btn');
   const sealedCard = document.getElementById('letter-2027-sealed');
   const openedStationery = document.getElementById('letter-2027-opened');
@@ -86,15 +87,15 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
       sealedCard?.classList.add('hidden');
       openedStationery?.classList.remove('hidden');
       confetti({
-        particleCount: 45,
-        spread: 65,
+        particleCount: 40,
+        spread: 60,
         origin: { y: 0.55 },
-        colors: ['#f5d08a', '#f4a8b8', '#fff4d2', '#d4af37']
+        colors: ['#681B22', '#C6A15B', '#B66C50', '#F7EBDD']
       });
     });
   }
 
-  // ---------- 03: Six Blessing Flip Cards ----------
+  // ---------- 03: Six Blessings Flip Cards ----------
   const blessingCards = document.querySelectorAll('.blessing-card');
   const blessingsProgress = document.getElementById('blessings-progress');
   const revealedSet = new Set();
@@ -105,13 +106,13 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     if (!revealedSet.has(index)) {
       revealedSet.add(index);
       if (blessingsProgress) {
-        blessingsProgress.textContent = `${revealedSet.size} of ${blessingCards.length} wishes revealed`;
+        blessingsProgress.textContent = `${revealedSet.size} of ${blessingCards.length} blessings opened`;
       }
       if (revealedSet.size === blessingCards.length) {
         if (blessingsProgress) {
-          blessingsProgress.textContent = 'All 6 blessings revealed for your 2027 ✨';
+          blessingsProgress.textContent = 'All 6 blessings opened for 2027';
         }
-        fireGoldConfetti();
+        fireHeritageConfetti();
       }
     }
   }
@@ -126,7 +127,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     });
   });
 
-  // ---------- 04: Lookbook Gallery & Lightbox (Live Photo Store) ----------
+  // ---------- 04: Vintage Lookbook Gallery & Lightbox ----------
   const lookbookGrid = document.getElementById('lookbook-grid');
   const lookbookKicker = document.getElementById('lookbook-count-kicker');
   const addPhotoBtn2027 = document.getElementById('add-photo-btn-2027');
@@ -178,7 +179,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     if (!lookbookGrid) return;
     const count = photoList.length;
     if (lookbookKicker) {
-      lookbookKicker.innerHTML = `<span class="kicker-dot"></span> CURATED GALLERY · ${count} ${count === 1 ? 'FRAME' : 'FRAMES'}`;
+      lookbookKicker.innerHTML = `<span class="kicker-dot"></span> 04 — MEMORY LOOKBOOK · ${count} ${count === 1 ? 'FRAME' : 'FRAMES'}`;
     }
     if (restoreBtn2027) {
       restoreBtn2027.classList.toggle('hidden', !isModifiedFromDefaults());
@@ -190,7 +191,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
       const empty = document.createElement('div');
       empty.className = 'lookbook-empty';
       empty.innerHTML = `
-        <p>No pictures in the gallery right now.</p>
+        <p>No pictures in the album right now.</p>
         <div class="lookbook-actions">
           <button type="button" class="btn-gold-primary btn-sm" id="empty-add-btn">+ Add Photos</button>
           <button type="button" class="btn-gold-ghost btn-sm" id="empty-restore-btn">↺ Restore Defaults</button>
@@ -281,12 +282,12 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     if (e.key === 'ArrowRight') renderLightbox(currentLightboxIdx + 1);
   });
 
-  // ---------- 05: Wish Lanterns Sky Canvas ----------
+  // ---------- 05: Calm Night Sky Wish Lanterns ----------
   lanternController = setupLanternSky();
 
   return {
-    onEnter() {
-      switchTab('celebration');
+    onEnter(initialTab = 'celebration') {
+      switchTab(initialTab);
     },
     onLeave() {
       closeLightbox();
@@ -295,20 +296,20 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
   };
 }
 
-function fireGoldConfetti() {
+function fireHeritageConfetti() {
   confetti({
-    particleCount: 55,
+    particleCount: 48,
     angle: 60,
-    spread: 60,
+    spread: 58,
     origin: { x: 0.1, y: 0.65 },
-    colors: ['#f5d08a', '#d4af37', '#f4a8b8', '#fff6dc']
+    colors: ['#681B22', '#C6A15B', '#B66C50', '#F7EBDD']
   });
   confetti({
-    particleCount: 55,
+    particleCount: 48,
     angle: 120,
-    spread: 60,
+    spread: 58,
     origin: { x: 0.9, y: 0.65 },
-    colors: ['#f5d08a', '#d4af37', '#f4a8b8', '#fff6dc']
+    colors: ['#681B22', '#C6A15B', '#B66C50', '#F7EBDD']
   });
 }
 
@@ -326,7 +327,7 @@ function setupLanternSky() {
   const stars = Array.from({ length: 85 }, () => ({
     x: Math.random(),
     y: Math.random(),
-    r: Math.random() * 1.4 + 0.4,
+    r: Math.random() * 1.3 + 0.4,
     phase: Math.random() * Math.PI * 2
   }));
 
@@ -338,10 +339,10 @@ function setupLanternSky() {
     lanterns.push({
       x: Math.random() * (w * 0.84) + w * 0.08,
       y: startBottom ? h + 40 : Math.random() * h,
-      speed: Math.random() * 0.55 + 0.45,
-      swayAmp: Math.random() * 0.4 + 0.2,
+      speed: Math.random() * 0.5 + 0.4,
+      swayAmp: Math.random() * 0.35 + 0.18,
       swayPhase: Math.random() * Math.PI * 2,
-      scale: Math.random() * 0.35 + 0.78,
+      scale: Math.random() * 0.32 + 0.78,
       label
     });
   }
@@ -363,16 +364,17 @@ function setupLanternSky() {
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
+    // Calm warm twilight sky
     const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0, '#07040e');
-    sky.addColorStop(0.6, '#130b24');
-    sky.addColorStop(1, '#1d102b');
+    sky.addColorStop(0, '#180E10');
+    sky.addColorStop(0.55, '#29171A');
+    sky.addColorStop(1, '#38251D');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, w, h);
 
     stars.forEach((s) => {
-      const alpha = 0.35 + 0.5 * Math.sin(time * 0.002 + s.phase);
-      ctx.fillStyle = `rgba(255, 240, 205, ${alpha})`;
+      const alpha = 0.3 + 0.45 * Math.sin(time * 0.0018 + s.phase);
+      ctx.fillStyle = `rgba(247, 235, 221, ${alpha})`;
       ctx.beginPath();
       ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
       ctx.fill();
@@ -381,24 +383,24 @@ function setupLanternSky() {
     for (let i = lanterns.length - 1; i >= 0; i--) {
       const l = lanterns[i];
       l.y -= l.speed;
-      l.swayPhase += 0.015;
+      l.swayPhase += 0.014;
       l.x += Math.sin(l.swayPhase) * l.swayAmp;
 
       const lw = 28 * l.scale;
       const lh = 38 * l.scale;
 
       const glow = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, lw * 2.2);
-      glow.addColorStop(0, 'rgba(255, 212, 125, 0.45)');
-      glow.addColorStop(1, 'rgba(255, 160, 80, 0)');
+      glow.addColorStop(0, 'rgba(230, 184, 106, 0.45)');
+      glow.addColorStop(1, 'rgba(182, 108, 80, 0)');
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(l.x, l.y, lw * 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       const bodyGrad = ctx.createLinearGradient(l.x, l.y - lh / 2, l.x, l.y + lh / 2);
-      bodyGrad.addColorStop(0, '#f4a261');
-      bodyGrad.addColorStop(0.55, '#f5d08a');
-      bodyGrad.addColorStop(1, '#fff5cc');
+      bodyGrad.addColorStop(0, '#B66C50');
+      bodyGrad.addColorStop(0.55, '#C6A15B');
+      bodyGrad.addColorStop(1, '#F7EBDD');
 
       ctx.fillStyle = bodyGrad;
       ctx.beginPath();
@@ -408,7 +410,7 @@ function setupLanternSky() {
       if (l.label) {
         ctx.font = '600 12px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillStyle = 'rgba(255, 238, 198, 0.92)';
+        ctx.fillStyle = 'rgba(247, 235, 221, 0.92)';
         ctx.fillText(l.label, l.x, l.y + lh / 2 + 16);
       }
 
@@ -426,10 +428,10 @@ function setupLanternSky() {
     if (!clean) return;
     spawnLantern(clean, true);
     confetti({
-      particleCount: 24,
+      particleCount: 22,
       spread: 50,
       origin: { y: 0.72 },
-      colors: ['#f5d08a', '#f4a8b8', '#ffffff']
+      colors: ['#C6A15B', '#B66C50', '#F7EBDD']
     });
   }
 

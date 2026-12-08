@@ -151,7 +151,7 @@ export async function addPhotoFiles(files, captionText = '') {
   return added;
 }
 
-function compressImageFile(file, maxDim = 960, quality = 0.82) {
+export function compressImageFile(file, maxDim = 960, quality = 0.82) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(new Error('Failed to read image file'));
