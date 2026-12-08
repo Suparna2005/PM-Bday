@@ -4,16 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Happy Birthday Di!</title>
+  <title>Happy Birthday Di — 2026 &amp; 2027 Keepsake</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./wish2027.css">
 </head>
 
-<body>
+<body class="landing-active">
   <!-- Background Music Element -->
   <audio id="bg-music" loop>
     <source src="./gilehriyaan.mp3" type="audio/mpeg">
@@ -25,115 +26,816 @@
   <!-- Cursor Trail Container -->
   <div id="cursor-trail"></div>
 
-  <!-- Curtains Layer (Z-index high, hidden initially) -->
-  <div id="curtains" class="curtain-container hidden">
-    <div id="curtain-left" class="curtain curtain-left"></div>
-    <div id="curtain-right" class="curtain curtain-right"></div>
-  </div>
+  <!-- =========================================================
+       LANDING PAGE (Default Entry View)
+       ========================================================= -->
+  <main id="landing-page" class="landing-page">
+    <!-- Atmospheric Graphic Backdrop -->
+    <div class="landing-backdrop" aria-hidden="true">
+      <div class="aurora-orb orb-gold"></div>
+      <div class="aurora-orb orb-rose"></div>
+      <div class="aurora-orb orb-crimson"></div>
+      <div class="editorial-grid-lines"></div>
+      <svg class="landing-mandala" viewBox="0 0 600 600" fill="none">
+        <circle cx="300" cy="300" r="260" stroke="url(#goldRing)" stroke-width="0.7" stroke-dasharray="4 8" />
+        <circle cx="300" cy="300" r="210" stroke="url(#goldRing)" stroke-width="0.6" opacity="0.55" />
+        <circle cx="300" cy="300" r="155" stroke="url(#goldRing)" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.4" />
+        <path d="M300 24 L306 294 L576 300 L306 306 L300 576 L294 306 L24 300 L294 294 Z" stroke="url(#goldRing)" stroke-width="0.5" opacity="0.28" />
+        <defs>
+          <linearGradient id="goldRing" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f5d08a" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#f4a8b8" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
 
-  <!-- Main Background -->
-  <div id="main-bg" class="background-state dark-mode"></div>
+    <!-- Top Navigation Bar -->
+    <header class="landing-header">
+      <div class="portrait-logo" aria-label="PM Portrait Emblem">
+        <button id="logo-medallion-btn" class="logo-medallion" type="button" title="View full screen, change, upload, or remove logo picture" aria-label="Open logo picture options">
+          <svg class="logo-halo-svg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="38" stroke="url(#logoGold)" stroke-width="1.3" stroke-dasharray="3 3.5" />
+            <circle cx="40" cy="40" r="34" stroke="url(#logoGold)" stroke-width="1.1" opacity="0.85" />
+            <path d="M40 0.5 L42 5.5 L40 8 L38 5.5 Z" fill="#f5d08a" />
+            <defs>
+              <linearGradient id="logoGold" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fbe4b2" />
+                <stop offset="50%" stop-color="#f4a8b8" />
+                <stop offset="100%" stop-color="#d4af37" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <img id="logo-portrait-img" class="logo-portrait-img" src="./photo2.jpeg" alt="PM">
+          <span id="logo-fallback-monogram" class="logo-fallback-monogram hidden">PM</span>
+        </button>
 
-  <!-- Background Text (Behind the Modal) -->
-  <div id="bg-text-layer" class="bg-text-layer flex-center">
-    <h1 class="bg-title">Happy Birthday, <span class="custom-name">Di</span></h1>
-    <p class="bg-subtitle">A CINEMATIC JOURNEY CREATED JUST FOR YOU</p>
-  </div>
-
-  <!-- Interactive Story Prompt Layer (Modal System) -->
-  <div class="story-layer flex-center">
-    <!-- Balloons Container -->
-    <div id="balloons-container" class="balloons-container hidden"></div>
-
-    <div id="glass-modal" class="glass-modal parallax-element">
-      <div class="prompt-box">
-        <h2 id="main-text" class="main-text fade-in">Happy Birthday di</h2>
-        <div class="dot-indicators hidden" id="dots">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="logo-text-group">
+          <div class="logo-title-row">
+            <button id="pm-3d-btn" class="pm-3d-btn" type="button" title="Click to flip &amp; reverse PM in 3D" aria-label="Reverse PM 3D emblem">
+              <span class="pm-3d-inner">
+                <span class="pm-face pm-front">
+                  <span class="pm-letters">PM</span>
+                  <!-- Cute 3D Glasses perched on top-left of P -->
+                  <svg class="pm-over-glasses" viewBox="0 0 46 20" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="glasses3d" x1="0" y1="0" x2="46" y2="20" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#fff6db" />
+                        <stop offset="50%" stop-color="#f5d08a" />
+                        <stop offset="100%" stop-color="#b88424" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="2" y="3" width="16" height="12" rx="4" fill="rgba(245,208,138,0.14)" stroke="url(#glasses3d)" stroke-width="2" />
+                    <rect x="28" y="3" width="16" height="12" rx="4" fill="rgba(245,208,138,0.14)" stroke="url(#glasses3d)" stroke-width="2" />
+                    <path d="M5 6.5 L9 6.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+                    <path d="M31 6.5 L35 6.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+                    <path d="M18 8 Q23 5.5 28 8" stroke="url(#glasses3d)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <!-- Cute 3D Dog Paw Prints stepping over M -->
+                  <svg class="pm-over-paws" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="paw3d" x1="0" y1="0" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ffe7ef" />
+                        <stop offset="55%" stop-color="#f4a8b8" />
+                        <stop offset="100%" stop-color="#b6697d" />
+                      </linearGradient>
+                    </defs>
+                    <g transform="translate(13, 16) rotate(-14)">
+                      <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#paw3d)" />
+                      <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#paw3d)" />
+                      <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#paw3d)" />
+                    </g>
+                    <g transform="translate(34, 10) rotate(-6) scale(0.84)">
+                      <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#paw3d)" />
+                      <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#paw3d)" />
+                      <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#paw3d)" />
+                    </g>
+                  </svg>
+                </span>
+                <span class="pm-face pm-back">
+                  <span class="pm-letters">MP</span>
+                  <!-- Cute 3D Glasses perched on back face too -->
+                  <svg class="pm-over-glasses" viewBox="0 0 46 20" fill="none" aria-hidden="true">
+                    <rect x="2" y="3" width="16" height="12" rx="4" fill="rgba(244,168,184,0.16)" stroke="url(#glasses3d)" stroke-width="2" />
+                    <rect x="28" y="3" width="16" height="12" rx="4" fill="rgba(244,168,184,0.16)" stroke="url(#glasses3d)" stroke-width="2" />
+                    <path d="M18 8 Q23 5.5 28 8" stroke="url(#glasses3d)" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <svg class="pm-over-paws" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+                    <g transform="translate(13, 16) rotate(-14)">
+                      <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#paw3d)" />
+                      <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#paw3d)" />
+                      <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#paw3d)" />
+                    </g>
+                    <g transform="translate(34, 10) rotate(-6) scale(0.84)">
+                      <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#paw3d)" />
+                      <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#paw3d)" />
+                      <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#paw3d)" />
+                      <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#paw3d)" />
+                    </g>
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+          <span class="logo-tagline">FOREVER CHERISHED</span>
         </div>
-        <button id="action-btn" class="action-btn glowing-btn hidden">Open your gift</button>
+      </div>
+
+      <div class="header-actions">
+        <span class="archive-years-pill">2026 — 2027</span>
+        <button id="landing-music-btn" class="music-pill-btn" type="button" aria-label="Toggle background music">
+          <span class="music-dot"></span>
+          <span class="music-label">Play Music</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Title Composition -->
+    <section class="landing-hero">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>FOR MY DEAREST TEACHER, MENTOR &amp; DI</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <h1 class="landing-title">
+        Happy Birthday, <span class="landing-title-script">Di</span>
+      </h1>
+    </section>
+
+    <!-- Separate Birthday Year Wish Cards -->
+    <section class="year-selector-section" aria-label="Birthday Year Editions">
+      <div class="year-cards-grid">
+        <!-- 2026 Card -->
+        <article class="year-card year-card-2026" data-open-year="2026" tabindex="0" role="button" aria-label="Open 2026 Birthday Wish">
+          <div class="year-card-frame">
+            <div class="year-card-visual visual-2026">
+              <div class="visual-glow-red"></div>
+              <svg class="year-emblem" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="48" stroke="rgba(255, 80, 80, 0.45)" stroke-width="1" stroke-dasharray="3 5" />
+                <circle cx="60" cy="60" r="36" stroke="rgba(255, 0, 0, 0.65)" stroke-width="1.2" />
+                <path d="M35 30 C45 48, 45 72, 35 90" stroke="#ff5555" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M85 30 C75 48, 75 72, 85 90" stroke="#ff5555" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M60 44 C64 38, 73 39, 73 47 C73 55, 60 64, 60 64 C60 64, 47 55, 47 47 C47 39, 56 38, 60 44 Z" fill="rgba(255,0,0,0.28)" stroke="#ff3b3b" stroke-width="1.4" />
+                <text x="60" y="83" text-anchor="middle" fill="#ffcccc" font-family="Playfair Display, serif" font-size="11" letter-spacing="3">2026</text>
+              </svg>
+              <span class="year-tag tag-classic">CHAPTER I · ARCHIVE</span>
+            </div>
+
+            <div class="year-card-body">
+              <div class="year-meta-row">
+                <span class="year-number">2026</span>
+                <span class="year-edition">Crimson Noir Edition</span>
+              </div>
+              <h2 class="year-card-title">The Crimson Stage</h2>
+              <div class="year-card-cta cta-2026">
+                <span>Open 2026 Wish</span>
+                <span class="cta-arrow">→</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2027 Card (Featured New Design) -->
+        <article class="year-card year-card-2027" data-open-year="2027" tabindex="0" role="button" aria-label="Open 2027 Birthday Wish">
+          <div class="year-card-ribbon">NEW FOR 2027</div>
+          <div class="year-card-frame">
+            <div class="year-card-visual visual-2027">
+              <div class="visual-glow-gold"></div>
+              <svg class="year-emblem" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="50" stroke="rgba(245, 208, 138, 0.55)" stroke-width="1" />
+                <circle cx="60" cy="60" r="39" stroke="rgba(244, 168, 184, 0.45)" stroke-width="0.9" stroke-dasharray="4 4" />
+                <!-- Stylized Crown/Starburst & Candle Flame -->
+                <path d="M60 24 L64 36 L76 40 L64 44 L60 56 L56 44 L44 40 L56 36 Z" fill="rgba(245, 208, 138, 0.35)" stroke="#f5d08a" stroke-width="1.2" />
+                <path d="M40 70 Q60 58 80 70" stroke="#f4a8b8" stroke-width="1.2" fill="none" />
+                <rect x="57" y="57" width="6" height="14" rx="2" fill="rgba(245,208,138,0.25)" stroke="#f5d08a" stroke-width="1.1" />
+                <text x="60" y="90" text-anchor="middle" fill="#f5d08a" font-family="Cormorant Garamond, serif" font-weight="700" font-size="13" letter-spacing="3.5">2027</text>
+              </svg>
+              <span class="year-tag tag-new">CHAPTER II · MMXXVII</span>
+            </div>
+
+            <div class="year-card-body">
+              <div class="year-meta-row">
+                <span class="year-number gold-num">2027</span>
+                <span class="year-edition gold-ed">Golden Celestial Edition</span>
+              </div>
+              <div class="year-features features-gold">
+                <span>Candle Ritual</span>
+                <span>6 Blessings</span>
+                <span>Lookbook</span>
+                <span>Lanterns</span>
+              </div>
+              <div class="year-card-cta cta-2027">
+                <span>Enter 2027 Wish</span>
+                <span class="cta-arrow">→</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="landing-footer">
+      <p>A living birthday tribute crafted with endless love &amp; respect &mdash; <span>From Suparna</span></p>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       2026 EXPERIENCE (Preserved Original Cinematic Flow)
+       ========================================================= -->
+  <div id="experience-2026" class="experience-wrapper hidden">
+    <!-- Floating Back / Music Control for 2026 -->
+    <div class="bar-2026">
+      <button id="back-from-2026" class="pill-nav-btn" type="button">← Back to Years</button>
+      <div class="bar-2026-right">
+        <button id="music-btn-2026" class="pill-nav-btn" type="button">♪ Music</button>
       </div>
     </div>
-  </div>
 
-  <!-- The Letter Content (Revealed after Curtains Open) -->
-  <div id="letter-layer" class="letter-layer hidden flex-center">
-    <!-- Wrapped in 3D perspective container -->
-    <div class="perspective-container">
-      <div id="elegant-letter" class="elegant-letter fade-in-up parallax-element">
-        <h2 class="letter-title">Dearest Di,</h2>
-        <p class="letter-body">In english they say <em>'you are my fvrt teacher'</em>,</p>
-        <br>
-        <p class="letter-body">But in poetry we say:-</p>
-        <!-- The poetry box text will be injected by typewriter logic -->
-        <div class="poetry-box" id="poetry-text-container"></div>
-        <div class="button-container fade-out" id="memories-btn-container">
-          <button id="memories-btn" class="action-btn glowing-btn mt-2 hidden">Moments in Time</button>
+    <!-- Curtains Layer (Z-index high, hidden initially) -->
+    <div id="curtains" class="curtain-container hidden">
+      <div id="curtain-left" class="curtain curtain-left"></div>
+      <div id="curtain-right" class="curtain curtain-right"></div>
+    </div>
+
+    <!-- Main Background -->
+    <div id="main-bg" class="background-state dark-mode"></div>
+
+    <!-- Background Text (Behind the Modal) -->
+    <div id="bg-text-layer" class="bg-text-layer flex-center">
+      <h1 class="bg-title">Happy Birthday, <span class="custom-name">Di</span></h1>
+      <p class="bg-subtitle">A CINEMATIC JOURNEY CREATED JUST FOR YOU</p>
+    </div>
+
+    <!-- Interactive Story Prompt Layer (Modal System) -->
+    <div class="story-layer flex-center">
+      <!-- Balloons Container -->
+      <div id="balloons-container" class="balloons-container hidden"></div>
+
+      <div id="glass-modal" class="glass-modal parallax-element">
+        <div class="prompt-box">
+          <h2 id="main-text" class="main-text fade-in">Happy Birthday di</h2>
+          <div class="dot-indicators hidden" id="dots">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+          <button id="action-btn" class="action-btn glowing-btn hidden">Open your gift</button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Memories Gallery Layer -->
-  <div id="gallery-layer" class="gallery-layer hidden">
-    <h2 class="gallery-title">Moments in Time</h2>
-    <div class="gallery-grid" id="polaroid-grid">
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo1.jpeg');"></div>
-        <div class="polaroid-caption">Inspiring me every day.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo2.jpeg');"></div>
-        <div class="polaroid-caption">The best mentor.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo3.jpg');"></div>
-        <div class="polaroid-caption">Always pushing me forward.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo4.jpg');"></div>
-        <div class="polaroid-caption">A pure heart of gold.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo5.jpg');"></div>
-        <div class="polaroid-caption">More than just a teacher.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo6.jpg');"></div>
-        <div class="polaroid-caption">A friend for life.</div>
-      </div>
-      <!-- Add new photos below this line -->
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo7.jpeg');"></div>
-        <div class="polaroid-caption">Beautiful memory.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo8.jpg');"></div>
-        <div class="polaroid-caption">Cherished moments.</div>
-      </div>
-      <div class="polaroid-item">
-        <div class="pic" style="background-image:url('./photo9.jpg');"></div>
-        <div class="polaroid-caption">Unforgettable times.</div>
+    <!-- The Letter Content (Revealed after Curtains Open) -->
+    <div id="letter-layer" class="letter-layer hidden flex-center">
+      <!-- Wrapped in 3D perspective container -->
+      <div class="perspective-container">
+        <div id="elegant-letter" class="elegant-letter fade-in-up parallax-element">
+          <h2 class="letter-title">Dearest Di,</h2>
+          <p class="letter-body">In english they say <em>'you are my fvrt teacher'</em>,</p>
+          <br>
+          <p class="letter-body">But in poetry we say:-</p>
+          <!-- The poetry box text will be injected by typewriter logic -->
+          <div class="poetry-box" id="poetry-text-container"></div>
+          <div class="button-container fade-out" id="memories-btn-container">
+            <button id="memories-btn" class="action-btn glowing-btn mt-2 hidden">Moments in Time</button>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- Memories Gallery Layer -->
+    <div id="gallery-layer" class="gallery-layer hidden">
+      <h2 class="gallery-title">Moments in Time</h2>
+      <div class="gallery-toolbar toolbar-2026">
+        <button id="add-photo-btn-2026" class="pill-nav-btn" type="button">+ Add Photo</button>
+        <button id="restore-photos-btn-2026" class="pill-nav-btn hidden" type="button">↺ Restore Defaults</button>
+      </div>
+      <div class="gallery-grid" id="polaroid-grid"></div>
 
-    <!-- Transition to Final Layer Button -->
-    <div class="final-btn-container" style="text-align: center; margin-top: 50px; padding-bottom: 50px;">
-      <button id="final-btn" class="action-btn glowing-btn">One last thing...</button>
+      <!-- Transition to Final Layer Button -->
+      <div class="final-btn-container" style="text-align: center; margin-top: 50px; padding-bottom: 50px;">
+        <button id="final-btn" class="action-btn glowing-btn">One last thing...</button>
+      </div>
+    </div>
+
+    <!-- Final Stage Layer -->
+    <div id="final-layer" class="final-layer hidden flex-center"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 140; background-color: #000; overflow: hidden;">
+      <!-- Background Picture for Final Scene -->
+      <div id="final-bg"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('./photo10.png'); background-size: cover; background-position: center; opacity: 0.4; z-index: 1; transition: background-image 1.5s ease-in-out;">
+      </div>
+
+      <!-- Final Message Section -->
+      <div class="final-message-container" style="z-index: 2; text-align: center; color: white;">
+        <p id="final-universe"
+          style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; margin-bottom: 30px; opacity: 0; transform: translateY(20px); transition: all 1s ease 0.5s;">
+          Thank you Universe for this gift</p>
+        <h3 id="final-title"
+          style="font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--theme-red); margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 0, 0, 0.4); opacity: 0; transform: translateY(20px); transition: all 1s ease 2s;">
+          Forever yours only..</h3>
+        <p id="final-signature"
+          style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; opacity: 0; transform: translateY(20px); transition: all 1s ease 3.5s;">
+          - A token of love from Suparna -</p>
+      </div>
     </div>
   </div>
 
-  <!-- Final Stage Layer -->
-  <div id="final-layer" class="final-layer hidden flex-center" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 140; background-color: #000; overflow: hidden;">
-    <!-- Background Picture for Final Scene -->
-    <div id="final-bg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-image: url('./photo10.png'); background-size: cover; background-position: center; opacity: 0.4; z-index: 1; transition: background-image 1.5s ease-in-out;"></div>
-    
-    <!-- Final Message Section -->
-    <div class="final-message-container" style="z-index: 2; text-align: center; color: white;">
-      <p id="final-universe" style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 2rem; margin-bottom: 30px; opacity: 0; transform: translateY(20px); transition: all 1s ease 0.5s;">Thank you Universe for this gift</p>
-      <h3 id="final-title" style="font-family: 'Dancing Script', cursive; font-size: 4rem; color: var(--theme-red); margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 0, 0, 0.4); opacity: 0; transform: translateY(20px); transition: all 1s ease 2s;">Forever yours only..</h3>
-      <p id="final-signature" style="font-family: 'Inter', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; opacity: 0; transform: translateY(20px); transition: all 1s ease 3.5s;">- A token of love from Suparna -</p>
+  <!-- =========================================================
+       2027 EXPERIENCE (Bespoke Golden Celestial Design)
+       ========================================================= -->
+  <div id="experience-2027" class="experience-2027 hidden">
+    <!-- Celestial Background -->
+    <div class="bg-2027" aria-hidden="true">
+      <div class="celestial-glow glow-top"></div>
+      <div class="celestial-glow glow-bottom"></div>
+      <div class="starfield-overlay"></div>
+    </div>
+
+    <!-- Sleek Top Interface Bar -->
+    <nav class="nav-2027" aria-label="2027 Birthday Navigation">
+      <button id="back-from-2027" class="nav-2027-back" type="button">
+        <span>←</span>
+        <span class="back-text">All Years</span>
+      </button>
+
+      <div class="nav-2027-tabs" role="tablist">
+        <button class="tab-2027 active" data-tab="celebration" role="tab" aria-selected="true">
+          <span class="tab-num">01</span> Celebration
+        </button>
+        <button class="tab-2027" data-tab="letter" role="tab" aria-selected="false">
+          <span class="tab-num">02</span> Letter
+        </button>
+        <button class="tab-2027" data-tab="blessings" role="tab" aria-selected="false">
+          <span class="tab-num">03</span> Blessings
+        </button>
+        <button class="tab-2027" data-tab="lookbook" role="tab" aria-selected="false">
+          <span class="tab-num">04</span> Lookbook
+        </button>
+        <button class="tab-2027" data-tab="lanterns" role="tab" aria-selected="false">
+          <span class="tab-num">05</span> Lanterns
+        </button>
+      </div>
+
+      <div class="nav-2027-right">
+        <span class="edition-stamp">MMXXVII</span>
+        <button id="music-btn-2027" class="music-pill-btn gold-music" type="button">
+          <span class="music-dot"></span>
+          <span class="music-label">Play Music</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Interactive Stage for 2027 -->
+    <div class="stage-2027">
+      <!-- TAB 01: CELEBRATION & INTERACTIVE CANDLE RITUAL -->
+      <section id="y27-celebration" class="panel-2027 active-panel">
+        <div class="celebration-grid">
+          <div class="celebration-copy">
+            <div class="kicker-2027">
+              <span class="kicker-dot"></span>
+              <span>BIRTHDAY EDITION · 2027</span>
+            </div>
+            <h1 class="title-2027">
+              Another Year of<br>
+              <span class="title-2027-accent">Grace &amp; Light, Di</span>
+            </h1>
+            <p class="lead-2027">
+              Welcome to your 2027 birthday sanctuary. Before opening your letter and blessings for the year ahead,
+              make a silent wish and ignite the golden candle to begin the celebration.
+            </p>
+
+            <div class="celebration-stats">
+              <div class="stat-pill">
+                <span class="stat-label">CHAPTER</span>
+                <span class="stat-val">II · 2027</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label">DEDICATED TO</span>
+                <span class="stat-val">Dearest Di</span>
+              </div>
+              <div class="stat-pill">
+                <span class="stat-label">FROM</span>
+                <span class="stat-val">Suparna</span>
+              </div>
+            </div>
+
+            <div class="celebration-actions">
+              <button id="ignite-candle-btn" class="btn-gold-primary" type="button">
+                <span>✨ Light the 2027 Wish Candle</span>
+              </button>
+              <button id="goto-letter-btn" class="btn-gold-ghost hidden" type="button">
+                <span>Open Your 2027 Letter →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bespoke Graphic Arch & Interactive Cake/Candle -->
+          <div class="celebration-art-col">
+            <div class="arch-frame" id="candle-arch-frame">
+              <div class="arch-inner-border"></div>
+              <div class="arch-badge">MMXXVII</div>
+
+              <!-- Interactive Candle & Layered Art Cake SVG -->
+              <div class="cake-scene" id="cake-scene">
+                <div class="candle-aura" id="candle-aura"></div>
+                <svg class="cake-svg" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Constellation Rings behind Cake -->
+                  <circle cx="140" cy="128" r="106" stroke="rgba(245, 208, 138, 0.2)" stroke-width="1" stroke-dasharray="3 6" />
+                  <circle cx="140" cy="128" r="82" stroke="rgba(244, 168, 184, 0.2)" stroke-width="1" />
+
+                  <!-- Flame (hidden/unlit until clicked) -->
+                  <g id="svg-flame-group" class="flame-group">
+                    <ellipse cx="140" cy="60" rx="18" ry="26" fill="url(#flameHalo)" opacity="0.7" />
+                    <path d="M140 38 C149 52, 151 64, 140 72 C129 64, 131 52, 140 38 Z" fill="url(#flameOuter)" />
+                    <path d="M140 48 C144 56, 145 64, 140 69 C135 64, 136 56, 140 48 Z" fill="#fff9dc" />
+                  </g>
+
+                  <!-- Candle Wick -->
+                  <line x1="140" y1="70" x2="140" y2="80" stroke="#e5c896" stroke-width="2" stroke-linecap="round" />
+
+                  <!-- Gold Striped Candle -->
+                  <rect x="132" y="80" width="16" height="44" rx="4" fill="url(#candleBody)" stroke="#f5d08a" stroke-width="1.2" />
+                  <path d="M132 92 L148 87 M132 104 L148 99 M132 116 L148 111" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+
+                  <!-- Top Cake Tier -->
+                  <rect x="86" y="124" width="108" height="46" rx="10" fill="url(#tierTop)" stroke="#f5d08a" stroke-width="1.3" />
+                  <path d="M86 138 Q99 148 113 138 Q126 148 140 138 Q154 148 167 138 Q181 148 194 138" stroke="#f4a8b8" stroke-width="2" fill="none" />
+                  <circle cx="113" cy="152" r="2.5" fill="#f5d08a" />
+                  <circle cx="140" cy="152" r="2.5" fill="#f5d08a" />
+                  <circle cx="167" cy="152" r="2.5" fill="#f5d08a" />
+
+                  <!-- Bottom Cake Tier -->
+                  <rect x="62" y="170" width="156" height="58" rx="12" fill="url(#tierBottom)" stroke="#f5d08a" stroke-width="1.4" />
+                  <path d="M62 186 Q81 198 101 186 Q120 198 140 186 Q160 198 179 186 Q199 198 218 186" stroke="#f5d08a" stroke-width="1.8" fill="none" opacity="0.8" />
+                  <text x="140" y="213" text-anchor="middle" fill="#f5d08a" font-family="Cormorant Garamond, serif" font-style="italic" font-size="16" letter-spacing="3">2027</text>
+
+                  <!-- Pedestal Plate -->
+                  <path d="M46 228 H234 L222 238 H58 Z" fill="url(#goldPlate)" />
+                  <path d="M126 238 H154 L162 262 H118 Z" fill="rgba(245, 208, 138, 0.25)" stroke="#f5d08a" stroke-width="1.1" />
+                  <ellipse cx="140" cy="264" rx="46" ry="6" fill="rgba(245, 208, 138, 0.35)" stroke="#f5d08a" stroke-width="1.2" />
+
+                  <defs>
+                    <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffd875" stop-opacity="0.95" />
+                      <stop offset="100%" stop-color="#f4a8b8" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="flameOuter" x1="140" y1="38" x2="140" y2="72" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff4b8" />
+                      <stop offset="55%" stop-color="#f5b841" />
+                      <stop offset="100%" stop-color="#e86f52" />
+                    </linearGradient>
+                    <linearGradient id="candleBody" x1="132" y1="80" x2="148" y2="124" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#4e3866" />
+                      <stop offset="100%" stop-color="#271c38" />
+                    </linearGradient>
+                    <linearGradient id="tierTop" x1="86" y1="124" x2="194" y2="170" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#352447" />
+                      <stop offset="100%" stop-color="#1b1329" />
+                    </linearGradient>
+                    <linearGradient id="tierBottom" x1="62" y1="170" x2="218" y2="228" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#2c1d3d" />
+                      <stop offset="100%" stop-color="#140d20" />
+                    </linearGradient>
+                    <linearGradient id="goldPlate" x1="46" y1="228" x2="234" y2="238" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#a88332" />
+                      <stop offset="50%" stop-color="#f7da97" />
+                      <stop offset="100%" stop-color="#a88332" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <p id="candle-status-text" class="candle-status">Click the button to ignite your 2027 flame</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 02: 2027 KEEPSAKE LETTER -->
+      <section id="y27-letter" class="panel-2027">
+        <div class="letter-2027-container">
+          <!-- Sealed Cover State -->
+          <div id="letter-2027-sealed" class="sealed-card">
+            <div class="sealed-ornament">✦ CHAPTER II · PRIVATE NOTE ✦</div>
+            <h2 class="sealed-title">A 2027 Letter for Dearest Di</h2>
+            <p class="sealed-subtitle">Tap the golden wax seal below to unseal your 2027 birthday note.</p>
+
+            <button id="break-seal-btn" class="wax-seal-btn" type="button" aria-label="Break wax seal to read 2027 letter">
+              <span class="wax-seal-ring"></span>
+              <span class="wax-seal-core">
+                <span class="seal-initials">D · S</span>
+                <span class="seal-year">2027</span>
+              </span>
+            </button>
+            <span class="seal-hint">Tap Seal to Open</span>
+          </div>
+
+          <!-- Opened Luxury Stationery State -->
+          <article id="letter-2027-opened" class="opened-stationery hidden">
+            <div class="corner-flourish tl"></div>
+            <div class="corner-flourish tr"></div>
+            <div class="corner-flourish bl"></div>
+            <div class="corner-flourish br"></div>
+
+            <div class="stationery-header">
+              <span class="stationery-date">BIRTHDAY EDITION · 2027</span>
+              <h2 class="stationery-salutation">Dearest Di,</h2>
+            </div>
+
+            <div class="stationery-body">
+              <p>
+                A new year turns, and yet some things never fade — the warmth of your guidance, the patience in your voice,
+                and the quiet magic with which you make everyone around you believe in themselves a little more.
+              </p>
+              <blockquote class="stationery-verse">
+                “Some teachers write lessons upon a board;<br>
+                you wrote courage upon my heart —<br>
+                a light that 2027 can only make brighter,<br>
+                no matter the distance, never truly apart.”
+              </blockquote>
+              <p>
+                May this year bring you gentle mornings, laughter that stays late into the evening, good health that never wavers,
+                and every dream you have quietly tucked away for yourself. You deserve the very best this universe holds.
+              </p>
+            </div>
+
+            <div class="stationery-footer">
+              <div class="signature-block">
+                <span class="sig-pre">With endless gratitude &amp; love,</span>
+                <span class="sig-name">Suparna</span>
+              </div>
+              <button class="btn-gold-primary next-tab-trigger" data-next-tab="blessings" type="button">
+                <span>Explore Your 6 Blessings →</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 03: CONSTELLATION OF 6 BLESSINGS -->
+      <section id="y27-blessings" class="panel-2027">
+        <div class="section-2027-header">
+          <span class="kicker-2027"><span class="kicker-dot"></span> SIX GOLDEN CARDS FOR 2027</span>
+          <h2 class="section-heading-2027">Blessings Wrapped in Starlight</h2>
+          <p class="section-sub-2027">Click any card to turn it over and reveal a wish for your year ahead.</p>
+          <div class="blessings-progress" id="blessings-progress">0 of 6 wishes revealed</div>
+        </div>
+
+        <div class="blessings-grid" id="blessings-grid">
+          <!-- Cards populated cleanly in HTML for crisp SVG fidelity -->
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">I</span>
+                <div class="card-icon">☀</div>
+                <h3>Radiance &amp; Health</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">I · RADIANCE</span>
+                <p>May every morning of 2027 greet you with strength, vibrant health, and a peaceful mind.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">II</span>
+                <div class="card-icon">✦</div>
+                <h3>Endless Inspiration</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">II · INSPIRATION</span>
+                <p>May you continue to spark brilliance in every life you touch, just as effortlessly as you inspired mine.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">III</span>
+                <div class="card-icon">☾</div>
+                <h3>Calm &amp; Serenity</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">III · SERENITY</span>
+                <p>On busy days, may quiet moments find you first — warm tea, soft music, and unhurried joy.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">IV</span>
+                <div class="card-icon">❖</div>
+                <h3>Dreams Fulfilled</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">IV · DREAMS</span>
+                <p>May the wishes you rarely speak aloud bloom into real milestones across 2027.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">V</span>
+                <div class="card-icon">❦</div>
+                <h3>Cherished Bonds</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">V · BONDS</span>
+                <p>May you always be surrounded by hearts as genuine, loyal, and loving as your own.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blessing-card" tabindex="0" role="button" aria-pressed="false">
+            <div class="blessing-inner">
+              <div class="blessing-front">
+                <span class="card-roman">VI</span>
+                <div class="card-icon">✧</div>
+                <h3>Everlasting Smile</h3>
+                <span class="flip-prompt">Tap to reveal</span>
+              </div>
+              <div class="blessing-back">
+                <span class="card-roman-small">VI · JOY</span>
+                <p>Never lose that unmistakable smile that turns ordinary classrooms and conversations into memories.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer-cta">
+          <button class="btn-gold-ghost next-tab-trigger" data-next-tab="lookbook" type="button">
+            <span>View 2027 Lookbook →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 04: 2027 EDITORIAL LOOKBOOK -->
+      <section id="y27-lookbook" class="panel-2027">
+        <div class="section-2027-header">
+          <span id="lookbook-count-kicker" class="kicker-2027"><span class="kicker-dot"></span> CURATED GALLERY · 10 FRAMES</span>
+          <h2 class="section-heading-2027">The Memory Lookbook</h2>
+          <p class="section-sub-2027">Click any portrait to view full-screen, or add &amp; remove memories anytime.</p>
+          <div class="lookbook-actions">
+            <button id="add-photo-btn-2027" class="btn-gold-primary btn-sm" type="button">+ Add Photos</button>
+            <button id="restore-photos-btn-2027" class="btn-gold-ghost btn-sm hidden" type="button">↺ Restore Defaults</button>
+          </div>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid">
+          <!-- Populated dynamically by wish2027.js -->
+        </div>
+
+        <div class="panel-footer-cta">
+          <button class="btn-gold-primary next-tab-trigger" data-next-tab="lanterns" type="button">
+            <span>Continue to Wish Lanterns →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 05: INTERACTIVE 2027 WISH LANTERNS FINALE -->
+      <section id="y27-lanterns" class="panel-2027 panel-lanterns">
+        <canvas id="lantern-canvas"></canvas>
+
+        <div class="lantern-ui-overlay">
+          <div class="lantern-card">
+            <span class="kicker-2027"><span class="kicker-dot"></span> 2027 FINALE · SKY OF WISHES</span>
+            <h2 class="lantern-title">Release a Lantern for 2027</h2>
+            <p class="lantern-desc">
+              Write a wish for this year or pick a blessing below, then send a glowing lantern drifting into the midnight sky.
+            </p>
+
+            <div class="lantern-presets">
+              <button class="preset-chip" type="button" data-wish="Endless Joy">Endless Joy</button>
+              <button class="preset-chip" type="button" data-wish="Peace &amp; Health">Peace &amp; Health</button>
+              <button class="preset-chip" type="button" data-wish="Bright Adventures">Bright Adventures</button>
+              <button class="preset-chip" type="button" data-wish="Always Smiling">Always Smiling</button>
+            </div>
+
+            <form id="lantern-form" class="lantern-form">
+              <input id="lantern-wish-input" type="text" maxlength="32" placeholder="Type your 2027 wish..." autocomplete="off">
+              <button type="submit" class="btn-gold-primary">Release Lantern ✦</button>
+            </form>
+
+            <div class="lantern-tribute-footer">
+              <p class="tribute-quote">“Thank you Universe for this gift — forever grateful for you, Di.”</p>
+              <p class="tribute-sign">— A token of love from Suparna · 2027 —</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lightbox Modal for Lookbook -->
+    <div id="lookbook-lightbox" class="lightbox-2027 hidden" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close photo">✕</button>
+      <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">‹</button>
+      <div class="lightbox-frame">
+        <img id="lightbox-img" src="" alt="Memory portrait">
+        <div class="lightbox-meta">
+          <span id="lightbox-index" class="lightbox-idx">01 / 10</span>
+          <p id="lightbox-caption" class="lightbox-cap"></p>
+          <button id="lightbox-delete" class="lightbox-delete-btn" type="button">Remove This Photo</button>
+        </div>
+      </div>
+      <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SHARED ADD PHOTO MODAL & UNDO TOAST
+       ========================================================= -->
+  <div id="add-photo-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Add New Photo">
+    <div class="photo-modal-card">
+      <div class="photo-modal-head">
+        <div>
+          <span class="kicker-2027"><span class="kicker-dot"></span> MEMORY GALLERY</span>
+          <h3 class="photo-modal-title">Add New Pictures</h3>
+        </div>
+        <button id="close-photo-modal" class="photo-modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="add-photo-form" class="photo-modal-form">
+        <label class="dropzone-label" for="photo-file-input">
+          <input id="photo-file-input" type="file" accept="image/*" multiple class="sr-only-input">
+          <span class="dropzone-icon">✦</span>
+          <span class="dropzone-main">Choose one or more photos from device</span>
+          <span id="selected-files-info" class="dropzone-sub">JPG, PNG, WEBP supported · saved locally</span>
+        </label>
+
+        <div id="photo-preview-strip" class="photo-preview-strip hidden"></div>
+
+        <div class="photo-input-group">
+          <label for="photo-caption-input">Caption (optional)</label>
+          <input id="photo-caption-input" type="text" maxlength="60" placeholder="e.g., Cherished classroom moment...">
+        </div>
+
+        <div class="photo-modal-actions">
+          <button id="cancel-photo-modal" class="btn-gold-ghost btn-sm" type="button">Cancel</button>
+          <button id="save-photo-btn" class="btn-gold-primary btn-sm" type="submit" disabled>Save to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="gallery-toast" class="gallery-toast hidden" role="status" aria-live="polite">
+    <span id="gallery-toast-text">Photo removed</span>
+    <button id="gallery-toast-undo" class="toast-undo-btn" type="button">Undo</button>
+  </div>
+
+  <!-- =========================================================
+       LOGO PORTRAIT STUDIO MODAL (Full Screen / Change / Upload / Remove)
+       ========================================================= -->
+  <div id="logo-studio-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Logo Portrait Studio">
+    <div id="logo-studio-card" class="photo-modal-card logo-studio-card">
+      <div class="photo-modal-head">
+        <div>
+          <span class="kicker-2027"><span class="kicker-dot"></span> PORTRAIT EMBLEM</span>
+        </div>
+        <button id="close-logo-modal" class="photo-modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div id="logo-studio-stage" class="logo-studio-stage">
+        <div class="logo-studio-ring">
+          <img id="logo-studio-preview-img" src="./photo2.jpeg" alt="Logo portrait preview">
+          <div id="logo-studio-empty" class="logo-studio-empty hidden">
+            <span>PM</span>
+            <small>No portrait set</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="logo-studio-controls">
+        <button id="logo-fullscreen-btn" class="btn-gold-ghost btn-sm" type="button">⛶ Full Screen</button>
+        <label class="btn-gold-primary btn-sm" for="logo-upload-input">
+          <input id="logo-upload-input" type="file" accept="image/*" class="sr-only-input">
+          <span>+ Upload New Image</span>
+        </label>
+        <button id="logo-remove-btn" class="lightbox-delete-btn logo-studio-remove" type="button">Remove</button>
+        <button id="logo-restore-btn" class="btn-gold-ghost btn-sm hidden" type="button">↺ Restore Default</button>
+      </div>
+
+      <div class="logo-picker-section">
+        <span class="logo-picker-label">Or choose from her photos</span>
+        <div id="logo-gallery-picker" class="logo-gallery-picker"></div>
+      </div>
     </div>
   </div>
 

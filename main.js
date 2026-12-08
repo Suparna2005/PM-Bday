@@ -1,38 +1,173 @@
 import confetti from 'canvas-confetti';
-import photo10 from './photo10.png';
-import photo2 from './photo2.jpeg';
-import photo3 from './photo3.jpg';
-import photo4 from './photo4.jpg';
-import photo5 from './photo5.jpg';
-import photo6 from './photo6.jpg';
-import photo7 from './photo7.jpeg';
-import photo8 from './photo8.jpg';
-import photo9 from './photo9.jpg';
+import {
+  addPhotoFiles,
+  getLogoDisplayState,
+  getPhotos,
+  isModifiedFromDefaults,
+  removeLogoPortrait,
+  removePhotoById,
+  restoreDefaultLogo,
+  restoreDefaultPhotos,
+  setLogoFromFile,
+  setLogoFromGallery,
+  subscribeLogo,
+  subscribePhotos,
+  undoLastDelete
+} from './photoStore.js';
+import { init2027Experience } from './wish2027.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  const mainText = document.getElementById('main-text');
-  const actionBtn = document.getElementById('action-btn');
-  const dots = document.getElementById('dots');
-  const mainBg = document.getElementById('main-bg');
-  const bgMusic = document.getElementById('bg-music');
-  const curtainsContainer = document.getElementById('curtains');
-  const glassModal = document.getElementById('glass-modal');
-  const bgTextLayer = document.getElementById('bg-text-layer');
-  const letterLayer = document.getElementById('letter-layer');
-  const galleryLayer = document.getElementById('gallery-layer');
-  const memoriesBtn = document.getElementById('memories-btn');
-  const memoriesContainer = document.getElementById('memories-btn-container');
-  const balloonsContainer = document.getElementById('balloons-container');
-  const poetryContainer = document.getElementById('poetry-text-container');
-  const cursorTrail = document.getElementById('cursor-trail');
+  // ---------- 3D Reversible PM Monogram ----------
+  const pm3dBtn = document.getElementById('pm-3d-btn');
+  pm3dBtn?.addEventListener('click', () => {
+    pm3dBtn.classList.toggle('is-reversed');
+  });
+
+  // ---------- Logo Portrait Studio (View Fullscreen / Change / Upload / Remove) ----------
+  const logoMedallionBtn = document.getElementById('logo-medallion-btn');
+  const logoImg = document.getElementById('logo-portrait-img');
+  const logoFallback = document.getElementById('logo-fallback-monogram');
+
+  const logoModal = document.getElementById('logo-studio-modal');
+  const closeLogoModalBtn = document.getElementById('close-logo-modal');
+  const logoStudioStage = document.getElementById('logo-studio-stage');
+  const logoStudioPreviewImg = document.getElementById('logo-studio-preview-img');
+  const logoStudioEmpty = document.getElementById('logo-studio-empty');
+  const logoFullscreenBtn = document.getElementById('logo-fullscreen-btn');
+  const logoUploadInput = document.getElementById('logo-upload-input');
+  const logoRemoveBtn = document.getElementById('logo-remove-btn');
+  const logoRestoreBtn = document.getElementById('logo-restore-btn');
+  const logoGalleryPicker = document.getElementById('logo-gallery-picker');
+
+  function renderLogoState(state) {
+    if (state.removed || !state.src) {
+      logoImg?.classList.add('hidden');
+      logoFallback?.classList.remove('hidden');
+      logoStudioPreviewImg?.classList.add('hidden');
+      logoStudioEmpty?.classList.remove('hidden');
+      logoRemoveBtn?.classList.add('hidden');
+      logoRestoreBtn?.classList.remove('hidden');
+      if (logoFullscreenBtn) logoFullscreenBtn.disabled = true;
+    } else {
+      if (logoImg) {
+        logoImg.src = state.src;
+        logoImg.classList.remove('hidden');
+      }
+      logoFallback?.classList.add('hidden');
+      if (logoStudioPreviewImg) {
+        logoStudioPreviewImg.src = state.src;
+        logoStudioPreviewImg.classList.remove('hidden');
+      }
+      logoStudioEmpty?.classList.add('hidden');
+      logoRemoveBtn?.classList.remove('hidden');
+      logoRestoreBtn?.classList.toggle('hidden', state.isDefault);
+      if (logoFullscreenBtn) logoFullscreenBtn.disabled = false;
+    }
+    renderLogoGalleryPicker(getPhotos(), state.activeGalleryId);
+  }
+
+  function renderLogoGalleryPicker(photoList, activeId = getLogoDisplayState().activeGalleryId) {
+    if (!logoGalleryPicker) return;
+    logoGalleryPicker.innerHTML = '';
+    photoList.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'logo-picker-thumb';
+      if (item.id === activeId) btn.classList.add('is-active');
+      btn.title = item.caption || 'Set as logo';
+      btn.innerHTML = `<img src="${item.src}" alt="${item.caption || 'Portrait option'}">`;
+      btn.addEventListener('click', () => setLogoFromGallery(item.id));
+      logoGalleryPicker.appendChild(btn);
+    });
+  }
+
+  subscribeLogo(renderLogoState);
+  subscribePhotos((list) => renderLogoGalleryPicker(list));
+
+  function openLogoStudio() {
+    logoModal?.classList.remove('hidden');
+  }
+
+  function closeLogoStudio() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    logoStudioStage?.classList.remove('is-expanded-fullscreen');
+    logoModal?.classList.add('hidden');
+  }
+
+  logoMedallionBtn?.addEventListener('click', openLogoStudio);
+  closeLogoModalBtn?.addEventListener('click', closeLogoStudio);
+  logoModal?.addEventListener('click', (e) => {
+    if (e.target === logoModal) closeLogoStudio();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && logoModal && !logoModal.classList.contains('hidden')) {
+      if (logoStudioStage?.classList.contains('is-expanded-fullscreen')) {
+        logoStudioStage.classList.remove('is-expanded-fullscreen');
+      } else {
+        closeLogoStudio();
+      }
+    }
+  });
+
+  logoFullscreenBtn?.addEventListener('click', async () => {
+    if (!logoStudioStage) return;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => {});
+      logoStudioStage.classList.remove('is-expanded-fullscreen');
+      return;
+    }
+    if (logoStudioStage.requestFullscreen) {
+      try {
+        await logoStudioStage.requestFullscreen();
+        return;
+      } catch {
+        // Fallback to CSS fullscreen overlay if browser denies fullscreen
+      }
+    }
+    logoStudioStage.classList.toggle('is-expanded-fullscreen');
+  });
+
+  // Allow clicking the preview stage in CSS fullscreen fallback to exit
+  logoStudioStage?.addEventListener('click', (e) => {
+    if (e.target === logoStudioStage && logoStudioStage.classList.contains('is-expanded-fullscreen')) {
+      logoStudioStage.classList.remove('is-expanded-fullscreen');
+    }
+    if (e.target === logoStudioStage && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
+
+  logoUploadInput?.addEventListener('change', async () => {
+    const file = logoUploadInput.files?.[0];
+    if (!file) return;
+    try {
+      await setLogoFromFile(file);
+    } catch (err) {
+      alert(err.message || 'Could not upload logo image.');
+    } finally {
+      logoUploadInput.value = '';
+    }
+  });
+
+  logoRemoveBtn?.addEventListener('click', removeLogoPortrait);
+  logoRestoreBtn?.addEventListener('click', restoreDefaultLogo);
+
+  // ---------- Global Views & Navigation ----------
+  const landingPage = document.getElementById('landing-page');
+  const exp2026 = document.getElementById('experience-2026');
+  const exp2027 = document.getElementById('experience-2027');
   const ambientDustContainer = document.getElementById('ambient-dust');
+  const cursorTrail = document.getElementById('cursor-trail');
 
   // ---------- Ambient Dust Spawner ----------
   function createDust() {
-    for(let i = 0; i < 30; i++) {
-      let dust = document.createElement('div');
+    for (let i = 0; i < 30; i++) {
+      const dust = document.createElement('div');
       dust.className = 'dust';
-      let size = Math.random() * 4 + 1 + 'px';
+      const size = Math.random() * 4 + 1 + 'px';
       dust.style.width = size;
       dust.style.height = size;
       dust.style.left = Math.random() * 100 + 'vw';
@@ -43,33 +178,290 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   createDust();
 
-  // ---------- Heart Cursor Trail ----------
+  // ---------- Heart Cursor Trail & Parallax ----------
   document.addEventListener('mousemove', (e) => {
-    // Holographic Parallax Math (tilt values between -10deg and 10deg)
     const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
     const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
     document.documentElement.style.setProperty('--tiltX', `${xAxis}deg`);
     document.documentElement.style.setProperty('--tiltY', `${-yAxis}deg`);
-    
-    // Cursor Hearts
-    if(Math.random() > 0.6) { // throttle a bit
+
+    if (Math.random() > 0.6) {
       const heart = document.createElement('div');
       heart.className = 'cursor-heart';
-      // Center the heart graphic directly on pointer
-      heart.style.left = (e.pageX - 6) + 'px';
-      heart.style.top = (e.pageY - 6) + 'px';
+      heart.style.left = (e.clientX - 5) + 'px';
+      heart.style.top = (e.clientY - 5) + 'px';
       cursorTrail.appendChild(heart);
-      setTimeout(() => { heart.remove(); }, 800);
+      setTimeout(() => heart.remove(), 800);
     }
   });
 
-  // ---------- Typewriter Effect ----------
+  // ---------- Shared Background Music Controller ----------
+  const bgMusic = document.getElementById('bg-music');
+  const musicBtns = [
+    document.getElementById('landing-music-btn'),
+    document.getElementById('music-btn-2026'),
+    document.getElementById('music-btn-2027')
+  ].filter(Boolean);
+
+  function syncMusicButtons() {
+    const isPlaying = bgMusic && !bgMusic.paused;
+    musicBtns.forEach((btn) => {
+      btn.classList.toggle('is-playing', isPlaying);
+      const label = btn.querySelector('.music-label');
+      if (label) {
+        label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
+      } else {
+        btn.textContent = isPlaying ? '♪ Pause' : '♪ Music';
+      }
+    });
+  }
+
+  function startMusicAt(seconds = 16) {
+    if (!bgMusic) return;
+    bgMusic.volume = 0.6;
+    if (bgMusic.paused) {
+      if (bgMusic.currentTime < 1) {
+        bgMusic.currentTime = seconds;
+      }
+      bgMusic.play().then(syncMusicButtons).catch((e) => console.log('Audio error:', e));
+    }
+  }
+
+  function toggleMusic() {
+    if (!bgMusic) return;
+    if (bgMusic.paused) {
+      startMusicAt(16);
+    } else {
+      bgMusic.pause();
+      syncMusicButtons();
+    }
+  }
+
+  musicBtns.forEach((btn) => btn.addEventListener('click', toggleMusic));
+  bgMusic?.addEventListener('play', syncMusicButtons);
+  bgMusic?.addEventListener('pause', syncMusicButtons);
+
+  // ---------- Shared Undo Toast & Add Photo Modal ----------
+  const toastEl = document.getElementById('gallery-toast');
+  const toastText = document.getElementById('gallery-toast-text');
+  const toastUndoBtn = document.getElementById('gallery-toast-undo');
+  let toastTimeout = null;
+
+  function notifyDeleted(caption = '') {
+    if (!toastEl || !toastText) return;
+    const shortCap = caption ? `"${caption.slice(0, 26)}" removed` : 'Photo removed';
+    toastText.textContent = shortCap;
+    toastEl.classList.remove('hidden');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.classList.add('hidden');
+    }, 5500);
+  }
+
+  toastUndoBtn?.addEventListener('click', () => {
+    undoLastDelete();
+    toastEl?.classList.add('hidden');
+    clearTimeout(toastTimeout);
+  });
+
+  const addPhotoModal = document.getElementById('add-photo-modal');
+  const addPhotoForm = document.getElementById('add-photo-form');
+  const fileInput = document.getElementById('photo-file-input');
+  const previewStrip = document.getElementById('photo-preview-strip');
+  const selectedFilesInfo = document.getElementById('selected-files-info');
+  const captionInput = document.getElementById('photo-caption-input');
+  const savePhotoBtn = document.getElementById('save-photo-btn');
+  const closeModalBtn = document.getElementById('close-photo-modal');
+  const cancelModalBtn = document.getElementById('cancel-photo-modal');
+
+  let pendingFiles = [];
+
+  function resetPhotoModal() {
+    pendingFiles = [];
+    if (fileInput) fileInput.value = '';
+    if (captionInput) captionInput.value = '';
+    if (previewStrip) {
+      previewStrip.innerHTML = '';
+      previewStrip.classList.add('hidden');
+    }
+    if (selectedFilesInfo) {
+      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved locally';
+    }
+    if (savePhotoBtn) {
+      savePhotoBtn.disabled = true;
+      savePhotoBtn.textContent = 'Save to Gallery';
+    }
+  }
+
+  function openAddPhotoModal() {
+    resetPhotoModal();
+    addPhotoModal?.classList.remove('hidden');
+  }
+
+  function closeAddPhotoModal() {
+    addPhotoModal?.classList.add('hidden');
+    resetPhotoModal();
+  }
+
+  fileInput?.addEventListener('change', () => {
+    const files = Array.from(fileInput.files || []).filter((f) => f.type.startsWith('image/'));
+    pendingFiles = files;
+
+    if (!previewStrip || !selectedFilesInfo || !savePhotoBtn) return;
+    previewStrip.innerHTML = '';
+
+    if (files.length === 0) {
+      previewStrip.classList.add('hidden');
+      selectedFilesInfo.textContent = 'JPG, PNG, WEBP supported · saved locally';
+      savePhotoBtn.disabled = true;
+      return;
+    }
+
+    selectedFilesInfo.textContent = `${files.length} ${files.length === 1 ? 'photo' : 'photos'} selected`;
+    previewStrip.classList.remove('hidden');
+    savePhotoBtn.disabled = false;
+
+    files.slice(0, 6).forEach((file) => {
+      const thumb = document.createElement('img');
+      thumb.className = 'preview-thumb';
+      thumb.alt = file.name;
+      const url = URL.createObjectURL(file);
+      thumb.src = url;
+      thumb.onload = () => URL.revokeObjectURL(url);
+      previewStrip.appendChild(thumb);
+    });
+  });
+
+  addPhotoForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (pendingFiles.length === 0 || !savePhotoBtn) return;
+    savePhotoBtn.disabled = true;
+    savePhotoBtn.textContent = 'Saving...';
+    try {
+      await addPhotoFiles(pendingFiles, captionInput?.value || '');
+      closeAddPhotoModal();
+    } catch (err) {
+      alert(err.message || 'Could not save photo.');
+      savePhotoBtn.disabled = false;
+      savePhotoBtn.textContent = 'Save to Gallery';
+    }
+  });
+
+  closeModalBtn?.addEventListener('click', closeAddPhotoModal);
+  cancelModalBtn?.addEventListener('click', closeAddPhotoModal);
+  addPhotoModal?.addEventListener('click', (e) => {
+    if (e.target === addPhotoModal) closeAddPhotoModal();
+  });
+
+  // ---------- Initialize 2027 Experience ----------
+  const api2027 = init2027Experience({ openAddPhotoModal, notifyDeleted });
+
+  // ---------- 2026 Experience State & Timers ----------
+  const mainText = document.getElementById('main-text');
+  const actionBtn = document.getElementById('action-btn');
+  const dots = document.getElementById('dots');
+  const mainBg = document.getElementById('main-bg');
+  const curtainsContainer = document.getElementById('curtains');
+  const glassModal = document.getElementById('glass-modal');
+  const bgTextLayer = document.getElementById('bg-text-layer');
+  const letterLayer = document.getElementById('letter-layer');
+  const galleryLayer = document.getElementById('gallery-layer');
+  const polaroidGrid = document.getElementById('polaroid-grid');
+  const addPhotoBtn2026 = document.getElementById('add-photo-btn-2026');
+  const restoreBtn2026 = document.getElementById('restore-photos-btn-2026');
+  const memoriesBtn = document.getElementById('memories-btn');
+  const memoriesContainer = document.getElementById('memories-btn-container');
+  const balloonsContainer = document.getElementById('balloons-container');
+  const poetryContainer = document.getElementById('poetry-text-container');
+  const finalBtn = document.getElementById('final-btn');
+  const finalLayer = document.getElementById('final-layer');
+  const finalUniverse = document.getElementById('final-universe');
+  const finalTitle = document.getElementById('final-title');
+  const finalSignature = document.getElementById('final-signature');
+  const finalBg = document.getElementById('final-bg');
+
+  let timeouts2026 = [];
+  let intervals2026 = [];
+  let currentStep = 0;
+  let currentPhotoIndex = 0;
+  let is2026Active = false;
+
+  function render2026Polaroids(photoList) {
+    if (!polaroidGrid) return;
+    if (restoreBtn2026) {
+      restoreBtn2026.classList.toggle('hidden', !isModifiedFromDefaults());
+    }
+
+    const alreadyVisible = !galleryLayer.classList.contains('hidden');
+    polaroidGrid.innerHTML = '';
+
+    photoList.forEach((item) => {
+      const card = document.createElement('div');
+      card.className = 'polaroid-item';
+      if (alreadyVisible) {
+        const angle = Math.floor(Math.random() * 24) - 12;
+        card.style.transform = `translateY(0) rotate(${angle}deg)`;
+        card.classList.add('scattered');
+      }
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'polaroid-delete-btn';
+      delBtn.title = 'Remove photo';
+      delBtn.setAttribute('aria-label', 'Remove photo');
+      delBtn.textContent = '✕';
+      delBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const removed = removePhotoById(item.id);
+        if (removed) notifyDeleted(removed.caption);
+      });
+
+      const pic = document.createElement('div');
+      pic.className = 'pic';
+      pic.style.backgroundImage = `url('${item.src}')`;
+
+      const caption = document.createElement('div');
+      caption.className = 'polaroid-caption';
+      caption.textContent = item.caption || 'Cherished memory.';
+
+      card.append(delBtn, pic, caption);
+      polaroidGrid.appendChild(card);
+    });
+  }
+
+  subscribePhotos(render2026Polaroids);
+  addPhotoBtn2026?.addEventListener('click', openAddPhotoModal);
+  restoreBtn2026?.addEventListener('click', restoreDefaultPhotos);
+
+  function add2026Timeout(fn, delay) {
+    const id = setTimeout(() => {
+      if (is2026Active) fn();
+    }, delay);
+    timeouts2026.push(id);
+    return id;
+  }
+
+  function add2026Interval(fn, delay) {
+    const id = setInterval(() => {
+      if (is2026Active) fn();
+    }, delay);
+    intervals2026.push(id);
+    return id;
+  }
+
+  function clear2026Timers() {
+    timeouts2026.forEach((id) => clearTimeout(id));
+    intervals2026.forEach((id) => clearInterval(id));
+    timeouts2026 = [];
+    intervals2026 = [];
+  }
+
   const poetryLines = [
     "'You are teacher eyes shed tears for,",
     "whose moments live forever in the heart,",
     "And who stays close, even when miles pull us apart'"
   ];
-  
+
   function typeWriter() {
     poetryContainer.innerHTML = '';
     let lineIndex = 0;
@@ -78,22 +470,21 @@ document.addEventListener('DOMContentLoaded', () => {
     poetryContainer.appendChild(currentLineEl);
 
     function typeChar() {
+      if (!is2026Active) return;
       if (lineIndex < poetryLines.length) {
         if (charIndex < poetryLines[lineIndex].length) {
           currentLineEl.innerHTML += poetryLines[lineIndex].charAt(charIndex);
           charIndex++;
-          setTimeout(typeChar, 40); // typing speed
+          add2026Timeout(typeChar, 40);
         } else {
-          // Finished a line
           lineIndex++;
           charIndex = 0;
           if (lineIndex < poetryLines.length) {
             currentLineEl = document.createElement('div');
             poetryContainer.appendChild(currentLineEl);
-            setTimeout(typeChar, 300); // pause between lines
+            add2026Timeout(typeChar, 300);
           } else {
-            // Typing completely finished
-            setTimeout(() => {
+            add2026Timeout(() => {
               memoriesBtn.classList.remove('hidden');
               memoriesContainer.classList.remove('fade-out');
               memoriesContainer.classList.add('fade-in');
@@ -105,7 +496,46 @@ document.addEventListener('DOMContentLoaded', () => {
     typeChar();
   }
 
-  // ---------- Scene Data ----------
+  function fireConfettiAndBalloons() {
+    const duration = 3000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      if (!is2026Active) return;
+      confetti({
+        particleCount: 5,
+        angle: 60,
+        spread: 55,
+        origin: { x: 0 },
+        colors: ['#ff0000', '#ffffff', '#800000']
+      });
+      confetti({
+        particleCount: 5,
+        angle: 120,
+        spread: 55,
+        origin: { x: 1 },
+        colors: ['#ff0000', '#ffffff', '#800000']
+      });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    })();
+
+    balloonsContainer.classList.remove('hidden');
+    balloonsContainer.innerHTML = '';
+    const colors = ['#ff0000', '#330000', '#ffffff', '#800000'];
+
+    for (let i = 0; i < 15; i++) {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.left = Math.floor(Math.random() * 100) + 'vw';
+      balloon.style.animationDuration = Math.random() * 3 + 4 + 's';
+      balloon.style.animationDelay = Math.random() * 2 + 's';
+      const bgCol = colors[Math.floor(Math.random() * colors.length)];
+      balloon.style.backgroundColor = bgCol;
+      balloon.style.setProperty('--balloon-col', bgCol);
+      balloonsContainer.appendChild(balloon);
+    }
+  }
+
   const scenes = [
     {
       text: "It's Your Special Day",
@@ -134,10 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
       text: "Music makes it better",
       btnState: "Play music",
       action: () => {
-        bgMusic.volume = 0.6;
-        // Start the song from exactly 16 seconds
-        bgMusic.currentTime = 16;
-        bgMusic.play().catch(e => console.log('Audio error:', e));
+        startMusicAt(16);
       }
     },
     {
@@ -156,42 +583,94 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       text: "",
-      btnState: null, // Hidden
+      btnState: null,
       action: () => {
-        // Hide UI and open curtains
         glassModal.classList.add('fade-out');
         bgTextLayer.classList.add('fade-out');
-        // Hide ambient dust for the clean letter view
         ambientDustContainer.style.opacity = '0';
-        
-        setTimeout(() => {
+
+        add2026Timeout(() => {
           glassModal.classList.add('hidden');
-          letterLayer.classList.remove('hidden'); 
-          setTimeout(() => {
+          letterLayer.classList.remove('hidden');
+          add2026Timeout(() => {
             curtainsContainer.classList.add('curtain-open');
-            // Trigger typewriter 1 second after curtains open
-            setTimeout(typeWriter, 1200);
+            add2026Timeout(typeWriter, 1200);
           }, 100);
         }, 500);
       }
     }
   ];
 
-  let currentStep = 0;
+  function reset2026Experience() {
+    clear2026Timers();
+    currentStep = 0;
+    currentPhotoIndex = 0;
 
-  // Cinematic Intro
-  setTimeout(() => {
-    bgTextLayer.classList.add('dimmed');
-    glassModal.classList.add('appear');
-    
-    mainText.innerText = scenes[currentStep].text;
-    actionBtn.innerText = scenes[currentStep].btnState;
-    actionBtn.classList.remove('hidden');
-    dots.classList.remove('hidden');
-  }, 3500);
+    ambientDustContainer.style.opacity = '1';
+    mainBg.classList.add('dark-mode');
+    mainBg.classList.remove('lit-mode');
 
-  // Sequence Button Click
+    bgTextLayer.classList.remove('dimmed', 'fade-out');
+    glassModal.classList.remove('hidden', 'appear', 'fade-out');
+
+    mainText.innerText = 'Happy Birthday di';
+    mainText.style.opacity = 1;
+    mainText.classList.remove('lit-text');
+
+    actionBtn.classList.add('hidden');
+    actionBtn.style.opacity = 1;
+    dots.classList.add('hidden');
+    dots.style.opacity = 1;
+
+    curtainsContainer.classList.add('hidden');
+    curtainsContainer.classList.remove('curtain-open');
+    curtainsContainer.style.zIndex = '50';
+
+    balloonsContainer.classList.add('hidden');
+    balloonsContainer.innerHTML = '';
+
+    letterLayer.classList.add('hidden');
+    letterLayer.classList.remove('fade-out');
+    poetryContainer.innerHTML = '';
+    memoriesBtn.classList.add('hidden');
+    memoriesContainer.classList.add('fade-out');
+    memoriesContainer.classList.remove('fade-in');
+
+    galleryLayer.classList.add('hidden');
+    document.querySelectorAll('.polaroid-item').forEach((item) => {
+      item.classList.remove('scattered');
+      item.style.transform = '';
+    });
+
+    finalLayer.classList.add('hidden');
+    const livePhotos = getPhotos();
+    if (finalBg && livePhotos.length > 0) {
+      finalBg.style.backgroundImage = `url('${livePhotos[livePhotos.length - 1].src}')`;
+    }
+    [finalUniverse, finalTitle, finalSignature].forEach((el) => {
+      if (el) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+      }
+    });
+  }
+
+  function start2026Intro() {
+    reset2026Experience();
+    is2026Active = true;
+
+    add2026Timeout(() => {
+      bgTextLayer.classList.add('dimmed');
+      glassModal.classList.add('appear');
+      mainText.innerText = scenes[currentStep].text;
+      actionBtn.innerText = scenes[currentStep].btnState;
+      actionBtn.classList.remove('hidden');
+      dots.classList.remove('hidden');
+    }, 1800);
+  }
+
   actionBtn.addEventListener('click', () => {
+    if (!is2026Active) return;
     if (scenes[currentStep].action) scenes[currentStep].action();
     currentStep++;
 
@@ -201,9 +680,9 @@ document.addEventListener('DOMContentLoaded', () => {
       actionBtn.style.opacity = 0;
       if (!nextScene.showDots) dots.style.opacity = 0;
 
-      setTimeout(() => {
+      add2026Timeout(() => {
         mainText.innerText = nextScene.text;
-        
+
         if (nextScene.btnState !== null) {
           actionBtn.innerText = nextScene.btnState;
           actionBtn.style.opacity = 1;
@@ -220,128 +699,109 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Open Polaroid Gallery
   memoriesBtn.addEventListener('click', () => {
     letterLayer.classList.add('fade-out');
     curtainsContainer.classList.add('hidden');
-    setTimeout(() => {
+    add2026Timeout(() => {
       letterLayer.classList.add('hidden');
-      mainBg.classList.remove('lit-mode'); 
+      mainBg.classList.remove('lit-mode');
       galleryLayer.classList.remove('hidden');
-      
-      // Scatter the Polaroids
+
       const polaroids = document.querySelectorAll('.polaroid-item');
       polaroids.forEach((item, index) => {
-        setTimeout(() => {
-          // Generate a random slight rotation (-15deg to +15deg)
+        add2026Timeout(() => {
           const angle = Math.floor(Math.random() * 30) - 15;
-          // Note: using !important in css for hover, so we set rotation inline
           item.style.transform = `translateY(0) rotate(${angle}deg)`;
           item.classList.add('scattered');
-        }, index * 200); // 200ms delay between each flying in
+        }, index * 180);
       });
     }, 500);
   });
 
-  // Confetti and Balloons logic
-  function fireConfettiAndBalloons() {
-    var duration = 3 * 1000;
-    var end = Date.now() + duration;
-
-    (function frame() {
-      confetti({
-        particleCount: 5, angle: 60, spread: 55, origin: { x: 0 },
-        colors: ['#ff0000', '#ffffff', '#800000']
-      });
-      confetti({
-        particleCount: 5, angle: 120, spread: 55, origin: { x: 1 },
-        colors: ['#ff0000', '#ffffff', '#800000']
-      });
-      if (Date.now() < end) requestAnimationFrame(frame);
-    }());
-
-    // Balloons
-    balloonsContainer.classList.remove('hidden');
-    const colors = ['#ff0000', '#330000', '#ffffff', '#800000'];
-    
-    for (let i = 0; i < 15; i++) {
-      let balloon = document.createElement('div');
-      balloon.className = 'balloon';
-      let leftPosition = Math.floor(Math.random() * 100) + 'vw';
-      let animationDuration = Math.random() * 3 + 4 + 's';
-      let delay = Math.random() * 2 + 's';
-      let bgCol = colors[Math.floor(Math.random() * colors.length)];
-
-      balloon.style.left = leftPosition;
-      balloon.style.animationDuration = animationDuration;
-      balloon.style.animationDelay = delay;
-      balloon.style.backgroundColor = bgCol;
-      balloon.style.setProperty('--balloon-col', bgCol);
-
-      balloonsContainer.appendChild(balloon);
-    }
-  }
-
-  // ---------- Final Transition Logic ----------
-  const finalBtn = document.getElementById('final-btn');
-  const finalLayer = document.getElementById('final-layer');
-  const finalUniverse = document.getElementById('final-universe');
-  const finalTitle = document.getElementById('final-title');
-  const finalSignature = document.getElementById('final-signature');
-  const finalBg = document.getElementById('final-bg');
-
-  const finalPhotos = [
-    photo10, photo2, photo3, 
-    photo4, photo5, photo6,
-    photo7, photo8, photo9
-  ];
-  let currentPhotoIndex = 0;
-
   function changeBackground() {
-    if (finalBg) {
-      currentPhotoIndex = (currentPhotoIndex + 1) % finalPhotos.length;
-      finalBg.style.backgroundImage = `url('${finalPhotos[currentPhotoIndex]}')`;
+    const livePhotos = getPhotos();
+    if (finalBg && livePhotos.length > 0) {
+      currentPhotoIndex = (currentPhotoIndex + 1) % livePhotos.length;
+      finalBg.style.backgroundImage = `url('${livePhotos[currentPhotoIndex].src}')`;
     }
   }
 
   if (finalBtn) {
     finalBtn.addEventListener('click', () => {
-      // Bring curtains forward to cover the gallery
       curtainsContainer.style.zIndex = '150';
       curtainsContainer.classList.remove('hidden');
-      
-      // Close the curtains
-      setTimeout(() => {
+
+      add2026Timeout(() => {
         curtainsContainer.classList.remove('curtain-open');
       }, 50);
 
-      // Wait for curtains to fully close (approx 2s), then swap layers
-      setTimeout(() => {
+      add2026Timeout(() => {
         galleryLayer.classList.add('hidden');
         finalLayer.classList.remove('hidden');
-        
-        // Start background slideshow
-        setInterval(changeBackground, 3000);
-
-        // Re-open the curtains to reveal final layer
+        add2026Interval(changeBackground, 3000);
         curtainsContainer.classList.add('curtain-open');
-        
-        // Trigger animations for the final text
-        setTimeout(() => {
-          if (finalUniverse) {
-            finalUniverse.style.opacity = '1';
-            finalUniverse.style.transform = 'translateY(0)';
-          }
-          if (finalTitle) {
-            finalTitle.style.opacity = '1';
-            finalTitle.style.transform = 'translateY(0)';
-          }
-          if (finalSignature) {
-            finalSignature.style.opacity = '1';
-            finalSignature.style.transform = 'translateY(0)';
-          }
-        }, 1500); // Wait for curtains to open halfway
+
+        add2026Timeout(() => {
+          [finalUniverse, finalTitle, finalSignature].forEach((el) => {
+            if (el) {
+              el.style.opacity = '1';
+              el.style.transform = 'translateY(0)';
+            }
+          });
+        }, 1500);
       }, 2050);
     });
   }
+
+  // ---------- View Routing: Landing <-> 2026 <-> 2027 ----------
+  function showLanding() {
+    is2026Active = false;
+    clear2026Timers();
+    api2027.onLeave();
+
+    exp2026.classList.add('hidden');
+    exp2027.classList.add('hidden');
+    landingPage.classList.remove('hidden');
+    ambientDustContainer.style.opacity = '1';
+    document.body.className = 'landing-active';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function openYear2026() {
+    api2027.onLeave();
+    landingPage.classList.add('hidden');
+    exp2027.classList.add('hidden');
+    exp2026.classList.remove('hidden');
+    document.body.className = 'mode-2026';
+    start2026Intro();
+  }
+
+  function openYear2027() {
+    is2026Active = false;
+    clear2026Timers();
+    landingPage.classList.add('hidden');
+    exp2026.classList.add('hidden');
+    exp2027.classList.remove('hidden');
+    ambientDustContainer.style.opacity = '0.7';
+    document.body.className = 'mode-2027';
+    api2027.onEnter();
+  }
+
+  document.querySelectorAll('[data-open-year]').forEach((card) => {
+    const targetYear = card.getAttribute('data-open-year');
+    const handler = () => {
+      if (targetYear === '2026') openYear2026();
+      if (targetYear === '2027') openYear2027();
+    };
+    card.addEventListener('click', handler);
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handler();
+      }
+    });
+  });
+
+  document.getElementById('back-from-2026')?.addEventListener('click', showLanding);
+  document.getElementById('back-from-2027')?.addEventListener('click', showLanding);
 });
