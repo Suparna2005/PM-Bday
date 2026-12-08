@@ -89,7 +89,7 @@ export function initJournalGuide(actions = {}) {
       id: 'music',
       keywords: ['music', 'song', 'audio', 'gilehriyaan', 'play', 'pause', 'mute', 'sound', 'vinyl', 'track', 'volume'],
       answer: () =>
-        `The journal soundtrack is "Gilehriyaan". You can play or pause anytime from the spinning vinyl button in the top header or using the floating bottom-right vinyl player dock (which also lets you mute/unmute, track progress, and collapse/expand the bar).`,
+        `The journal soundtrack is "Gilehriyaan". You can play or pause it anytime from the spinning vinyl button in the top bar of any section.`,
       actions: [{ label: 'Play / Pause Music', run: () => actions.toggleMusic?.() }]
     },
     {

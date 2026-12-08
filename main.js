@@ -293,16 +293,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('music-btn-notes')
   ].filter(Boolean);
 
-  const vinylDock = document.getElementById('vinyl-audio-dock');
-  const vinylDockToggle = document.getElementById('vinyl-dock-toggle');
-  const vinylStatusText = document.getElementById('vinyl-status-text');
-  const vinylProgressFill = document.getElementById('vinyl-progress-fill');
-  const vinylMuteBtn = document.getElementById('vinyl-mute-btn');
-  const vinylDockCollapse = document.getElementById('vinyl-dock-collapse');
-
   function syncMusicButtons() {
     const isPlaying = Boolean(bgMusic && !bgMusic.paused);
-    const isMuted = Boolean(bgMusic && bgMusic.muted);
 
     musicBtns.forEach((btn) => {
       btn.classList.toggle('is-playing', isPlaying);
@@ -312,23 +304,6 @@ document.addEventListener('DOMContentLoaded', () => {
         label.textContent = isPlaying ? 'Playing' : 'Gilehriyaan';
       }
     });
-
-    if (vinylDock) {
-      vinylDock.classList.toggle('is-playing', isPlaying);
-    }
-    if (vinylDockToggle) {
-      vinylDockToggle.setAttribute('aria-pressed', String(isPlaying));
-      const glyph = vinylDockToggle.querySelector('.vinyl-play-glyph');
-      if (glyph) glyph.textContent = isPlaying ? '❚❚' : '▶';
-    }
-    if (vinylStatusText) {
-      if (isMuted) vinylStatusText.textContent = 'Muted';
-      else vinylStatusText.textContent = isPlaying ? 'Playing' : 'Paused';
-    }
-    if (vinylMuteBtn) {
-      vinylMuteBtn.classList.toggle('is-muted', isMuted);
-      vinylMuteBtn.setAttribute('aria-pressed', String(isMuted));
-    }
   }
 
   function startMusicAt(seconds = 16) {
@@ -338,11 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bgMusic.currentTime < 1) {
         bgMusic.currentTime = seconds;
       }
-      bgMusic.play().then(() => {
-        vinylDock?.classList.remove('is-collapsed');
-        vinylDockCollapse?.setAttribute('aria-expanded', 'true');
-        syncMusicButtons();
-      }).catch((e) => console.log('Audio error:', e));
+      bgMusic.play().then(syncMusicButtons).catch((e) => console.log('Audio error:', e));
     }
   }
 
@@ -357,25 +328,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   musicBtns.forEach((btn) => btn.addEventListener('click', toggleMusic));
-  vinylDockToggle?.addEventListener('click', toggleMusic);
-  vinylMuteBtn?.addEventListener('click', () => {
-    if (!bgMusic) return;
-    bgMusic.muted = !bgMusic.muted;
-    syncMusicButtons();
-  });
-  vinylDockCollapse?.addEventListener('click', () => {
-    if (!vinylDock) return;
-    const collapsed = vinylDock.classList.toggle('is-collapsed');
-    vinylDockCollapse.setAttribute('aria-expanded', String(!collapsed));
-  });
-
   bgMusic?.addEventListener('play', syncMusicButtons);
   bgMusic?.addEventListener('pause', syncMusicButtons);
-  bgMusic?.addEventListener('timeupdate', () => {
-    if (!bgMusic || !bgMusic.duration || !vinylProgressFill) return;
-    const pct = Math.min(100, Math.max(0, (bgMusic.currentTime / bgMusic.duration) * 100));
-    vinylProgressFill.style.width = `${pct.toFixed(1)}%`;
-  });
   syncMusicButtons();
 
   // ---------- Shared Undo Toast & Add Photo Modal ----------
