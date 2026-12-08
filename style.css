@@ -1035,14 +1035,6 @@ body.mode-2026 .cursor-heart::after { top: 0; left: 6px; }
   margin-top: 2px;
 }
 
-.timeline-status {
-  font-size: 0.68rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-top: 6px;
-}
-
 .timeline-archive-cta {
   text-align: center;
   margin-top: 10px;

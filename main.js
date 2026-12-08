@@ -380,20 +380,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (yr.status === 'current') btn.classList.add('is-current');
       if (yr.status === 'upcoming') btn.classList.add('is-upcoming');
 
-      const statusLabel =
-        yr.status === 'archived'
-          ? 'Open 2026 Book'
-          : yr.status === 'current'
-            ? 'Explore 2027'
-            : yr.status === 'upcoming'
-              ? 'Open in Archive'
-              : 'View Chapter';
-
       btn.innerHTML = `
         <span class="timeline-dot" aria-hidden="true"></span>
         <span class="timeline-year">${yr.year}</span>
         <span class="timeline-label">${yr.timelineLabel || yr.title}</span>
-        <span class="timeline-status">${statusLabel}</span>
       `;
 
       btn.addEventListener('click', () => {
