@@ -183,8 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Subtle Parallax & Ink Motes ----------
   document.addEventListener('mousemove', (e) => {
-    const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
-    const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+    const rawX = (window.innerWidth / 2 - e.clientX) / 45;
+    const rawY = (window.innerHeight / 2 - e.clientY) / 45;
+    const xAxis = Math.max(-10, Math.min(10, rawX));
+    const yAxis = Math.max(-10, Math.min(10, rawY));
     document.documentElement.style.setProperty('--tiltX', `${xAxis}deg`);
     document.documentElement.style.setProperty('--tiltY', `${-yAxis}deg`);
 
