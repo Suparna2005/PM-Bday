@@ -14,9 +14,7 @@ import {
   subscribePhotos,
   undoLastDelete
 } from './photoStore.js';
-import { subscribeYears } from './yearsStore.js';
 import { init2027Experience } from './wish2027.js';
-import { initYearlyArchive } from './archiveView.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // ---------- 3D Reversible PM Monogram ----------
@@ -160,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const landingPage = document.getElementById('landing-page');
   const exp2026 = document.getElementById('experience-2026');
   const exp2027 = document.getElementById('experience-2027');
-  const expArchive = document.getElementById('experience-archive');
+  const expNotes = document.getElementById('experience-notes');
   const ambientDustContainer = document.getElementById('ambient-dust');
   const cursorTrail = document.getElementById('cursor-trail');
 
@@ -206,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('landing-music-btn'),
     document.getElementById('music-btn-2026'),
     document.getElementById('music-btn-2027'),
-    document.getElementById('music-btn-archive')
+    document.getElementById('music-btn-notes')
   ].filter(Boolean);
 
   function syncMusicButtons() {
@@ -359,44 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === addPhotoModal) closeAddPhotoModal();
   });
 
-  // ---------- Initialize 2027 Experience & Yearly Archive ----------
+  // ---------- Initialize 2027 Experience ----------
   const api2027 = init2027Experience({ openAddPhotoModal, notifyDeleted });
-  const apiArchive = initYearlyArchive({
-    onLaunch2026: () => openYear2026(),
-    onLaunch2027: () => openYear2027()
-  });
-
-  // ---------- Dynamic Yearly Memory Timeline ----------
-  const timelineTrack = document.getElementById('timeline-track');
-
-  function renderTimeline(yearsList) {
-    if (!timelineTrack) return;
-    timelineTrack.innerHTML = '';
-
-    yearsList.forEach((yr) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'timeline-node';
-      if (yr.status === 'current') btn.classList.add('is-current');
-      if (yr.status === 'upcoming') btn.classList.add('is-upcoming');
-
-      btn.innerHTML = `
-        <span class="timeline-dot" aria-hidden="true"></span>
-        <span class="timeline-year">${yr.year}</span>
-        <span class="timeline-label">${yr.timelineLabel || yr.title}</span>
-      `;
-
-      btn.addEventListener('click', () => {
-        if (Number(yr.year) === 2026) openYear2026();
-        else if (Number(yr.year) === 2027) openYear2027();
-        else openArchive(yr.year);
-      });
-
-      timelineTrack.appendChild(btn);
-    });
-  }
-
-  subscribeYears(renderTimeline);
 
   // ---------- 2026 Vintage Memory Book State & Timers ----------
   const mainText = document.getElementById('main-text');
@@ -795,7 +757,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ---------- View Routing: Landing <-> 2026 <-> 2027 <-> Archive ----------
+  // ---------- View Routing: Landing <-> 2026 <-> 2027 <-> Heartfelt Notes ----------
   function showLanding(scrollTargetId = null) {
     is2026Active = false;
     clear2026Timers();
@@ -803,7 +765,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     exp2026.classList.add('hidden');
     exp2027.classList.add('hidden');
-    expArchive.classList.add('hidden');
+    expNotes.classList.add('hidden');
     landingPage.classList.remove('hidden');
     ambientDustContainer.style.opacity = '1';
     document.body.className = 'landing-active';
@@ -822,7 +784,7 @@ document.addEventListener('DOMContentLoaded', () => {
     api2027.onLeave();
     landingPage.classList.add('hidden');
     exp2027.classList.add('hidden');
-    expArchive.classList.add('hidden');
+    expNotes.classList.add('hidden');
     exp2026.classList.remove('hidden');
     document.body.className = 'mode-2026';
     start2026Intro();
@@ -833,28 +795,27 @@ document.addEventListener('DOMContentLoaded', () => {
     clear2026Timers();
     landingPage.classList.add('hidden');
     exp2026.classList.add('hidden');
-    expArchive.classList.add('hidden');
+    expNotes.classList.add('hidden');
     exp2027.classList.remove('hidden');
     ambientDustContainer.style.opacity = '0.65';
     document.body.className = 'mode-2027';
     api2027.onEnter(initialTab);
   }
 
-  function openArchive(yearNum = 2027) {
+  function openHeartfeltNotes() {
     is2026Active = false;
     clear2026Timers();
     api2027.onLeave();
     landingPage.classList.add('hidden');
     exp2026.classList.add('hidden');
     exp2027.classList.add('hidden');
-    expArchive.classList.remove('hidden');
+    expNotes.classList.remove('hidden');
     ambientDustContainer.style.opacity = '0.6';
-    document.body.className = 'mode-archive';
-    apiArchive.openYear(yearNum);
+    document.body.className = 'mode-notes';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
-  // Book cards -> open 2026 / 2027
+  // Book cards & timeline nodes -> open 2026 / 2027
   document.querySelectorAll('[data-open-year]').forEach((card) => {
     const targetYear = card.getAttribute('data-open-year');
     const handler = () => {
@@ -879,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dest === 'home') showLanding('hero-section');
       else if (dest === 'chapters') showLanding('yearly-chapters');
       else if (dest === 'about') showLanding('about-journal');
-      else if (dest === 'archive') openArchive(2027);
+      else if (dest === 'notes') openHeartfeltNotes();
     });
   });
 
@@ -891,12 +852,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Archive triggers & Back buttons
-  document.getElementById('open-archive-from-timeline')?.addEventListener('click', () => openArchive(2027));
-  document.getElementById('about-open-archive')?.addEventListener('click', () => openArchive(2026));
-  document.getElementById('goto-archive-from-2027')?.addEventListener('click', () => openArchive(2027));
+  // Heartfelt Notes triggers & Back buttons
+  document.getElementById('about-open-notes')?.addEventListener('click', openHeartfeltNotes);
+  document.getElementById('goto-notes-from-2027')?.addEventListener('click', openHeartfeltNotes);
 
   document.getElementById('back-from-2026')?.addEventListener('click', () => showLanding());
   document.getElementById('back-from-2027')?.addEventListener('click', () => showLanding());
-  document.getElementById('back-from-archive')?.addEventListener('click', () => showLanding());
+  document.getElementById('back-from-notes')?.addEventListener('click', () => showLanding());
 });

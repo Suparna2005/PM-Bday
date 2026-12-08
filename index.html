@@ -143,7 +143,7 @@
       <nav class="journal-nav" aria-label="Primary Journal Navigation">
         <button class="jnav-link active" type="button" data-nav="home">Home</button>
         <button class="jnav-link" type="button" data-nav="chapters">Yearly Chapters</button>
-        <button class="jnav-link" type="button" data-nav="archive">Memory Archive</button>
+        <button class="jnav-link" type="button" data-nav="notes">Heartfelt Notes</button>
         <button class="jnav-link" type="button" data-nav="about">About</button>
       </nav>
 
@@ -285,14 +285,22 @@
       <div class="timeline-wrapper">
         <div class="timeline-rail" aria-hidden="true"></div>
         <div id="timeline-track" class="timeline-track">
-          <!-- Populated dynamically from yearsStore.js -->
+          <button type="button" class="timeline-node" data-open-year="2026">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2026</span>
+            <span class="timeline-label">Preserved Memories</span>
+          </button>
+          <button type="button" class="timeline-node is-current" data-open-year="2027">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2027</span>
+            <span class="timeline-label">New Beginnings</span>
+          </button>
+          <div class="timeline-node is-upcoming" aria-label="2028 Coming Soon">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year">2028</span>
+            <span class="timeline-label">Coming Soon</span>
+          </div>
         </div>
-      </div>
-
-      <div class="timeline-archive-cta">
-        <button id="open-archive-from-timeline" class="btn-journal-outline" type="button">
-          Open Full Memory Archive &amp; Add Years →
-        </button>
       </div>
     </section>
 
@@ -332,9 +340,12 @@
       <div class="about-vellum-card">
         <div class="about-lotus-mark" aria-hidden="true">❋</div>
         <div class="about-actions">
-          <button id="about-open-archive" class="btn-journal-burgundy" type="button">Browse Yearly Memory Archive</button>
+          <button id="about-open-notes" class="btn-journal-burgundy" type="button">Open Heartfelt Notes →</button>
         </div>
-        <p class="about-signature">— Preserved with love &amp; respect, Suparna —</p>
+        <p class="about-signature">
+          — Preserved with love &amp; respect —<br>
+          <span>Suparna</span>
+        </p>
       </div>
     </section>
 
@@ -463,7 +474,7 @@
       </div>
 
       <div class="nav-2027-right">
-        <button id="goto-archive-from-2027" class="nav-2027-back" type="button">Archive</button>
+        <button id="goto-notes-from-2027" class="nav-2027-back" type="button">Heartfelt Notes</button>
         <button id="music-btn-2027" class="music-pill-btn" type="button">
           <span class="music-dot"></span>
           <span class="music-label">Play Music</span>
@@ -795,8 +806,7 @@
             </form>
 
             <div class="lantern-tribute-footer">
-              <p class="tribute-quote">“Thank you Universe for this gift — forever grateful for you, Di.”</p>
-              <p class="tribute-sign">— A token of love from Suparna · 2027 —</p>
+              <p class="tribute-quote">“Thank u universe for this best gift of life(she)”</p>
             </div>
           </div>
         </div>
@@ -820,70 +830,65 @@
   </div>
 
   <!-- =========================================================
-       DEDICATED YEARLY MEMORY ARCHIVE (Scalable Multi-Year Diary)
+       HEARTFELT NOTES & MEMORY PINBOARD (Replacement Section)
        ========================================================= -->
-  <div id="experience-archive" class="experience-archive hidden">
+  <div id="experience-notes" class="experience-archive hidden">
     <header class="archive-topbar">
-      <button id="back-from-archive" class="nav-2027-back" type="button">← Back to Years</button>
+      <button id="back-from-notes" class="nav-2027-back" type="button">← Back to Years</button>
       <div class="archive-topbar-center">
-        <span class="ornate-kicker">THE ETERNAL BIRTHDAY JOURNAL</span>
-        <h2 class="archive-main-heading">Yearly Memory Archive</h2>
+        <span class="ornate-kicker">GRATITUDE &amp; REMEMBRANCE</span>
+        <h2 class="archive-main-heading">Heartfelt Notes</h2>
       </div>
       <div class="archive-topbar-actions">
-        <button id="music-btn-archive" class="music-pill-btn" type="button">
+        <button id="music-btn-notes" class="music-pill-btn" type="button">
           <span class="music-dot"></span>
           <span class="music-label">Play Music</span>
         </button>
       </div>
     </header>
 
-    <div class="archive-shell">
-      <div class="archive-year-bar">
-        <div id="archive-year-tabs" class="archive-year-tabs" role="tablist" aria-label="Archive Years"></div>
-        <button id="open-new-year-modal" class="btn-journal-burgundy btn-sm" type="button">+ Add New Year Chapter</button>
+    <div class="notes-shell">
+      <!-- Dedicated Tributes -->
+      <div class="notes-tributes-grid">
+        <article class="tribute-vellum-card">
+          <span class="tribute-num">I</span>
+          <h3>The Teacher Who Believed</h3>
+          <p>Beyond textbooks and lessons, you gave us the quiet confidence to trust our own voice and aim higher every single day.</p>
+        </article>
+
+        <article class="tribute-vellum-card">
+          <span class="tribute-num">II</span>
+          <h3>An Elder Sister at Heart</h3>
+          <p>Strict whenever focus was needed, endlessly warm whenever life felt heavy — always a steady, reassuring light.</p>
+        </article>
+
+        <article class="tribute-vellum-card">
+          <span class="tribute-num">III</span>
+          <h3>Timeless Through Every Year</h3>
+          <p>No matter how quickly seasons turn, the kindness, laughter, and memories you shared stay forever close to the heart.</p>
+        </article>
       </div>
 
-      <div id="archive-chapter-content" class="archive-chapter-content">
-        <!-- Populated dynamically by archiveView.js -->
-      </div>
-    </div>
-  </div>
+      <!-- Curated Keepsake Note Cards (Gift Edition) -->
+      <div class="notes-board-grid">
+        <article class="pinned-note-card">
+          <span class="washi-tape" aria-hidden="true"></span>
+          <div class="pinned-note-head">
+            <span class="pinned-note-tag">2026</span>
+          </div>
+          <h4>First Birthday Surprise</h4>
+          <p>The evening we dimmed the lights, played Gilehriyaan, and watched the poetry appear line by line for you, Di.</p>
+        </article>
 
-  <!-- =========================================================
-       NEW YEAR CHAPTER MODAL (For Adding 2028+ / Future Years)
-       ========================================================= -->
-  <div id="new-year-modal" class="photo-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Create New Year Chapter">
-    <div class="photo-modal-card">
-      <div class="photo-modal-head">
-        <div>
-          <span class="kicker-2027"><span class="kicker-dot"></span> NEW JOURNAL VOLUME</span>
-          <h3 class="photo-modal-title">Add a Birthday Year</h3>
-        </div>
-        <button id="close-new-year-modal" class="photo-modal-close" type="button" aria-label="Close">✕</button>
+        <article class="pinned-note-card">
+          <span class="washi-tape" aria-hidden="true"></span>
+          <div class="pinned-note-head">
+            <span class="pinned-note-tag">2027</span>
+          </div>
+          <h4>Always Our Guiding Light</h4>
+          <p>Thank you for every patient word, every warm smile, and every moment you stood beside us like an elder sister.</p>
+        </article>
       </div>
-
-      <form id="new-year-form" class="photo-modal-form">
-        <div class="photo-input-group">
-          <label for="new-year-number">Year (e.g., 2029)</label>
-          <input id="new-year-number" type="number" min="2020" max="2100" required placeholder="2029">
-        </div>
-        <div class="photo-input-group">
-          <label for="new-year-title">Chapter Title</label>
-          <input id="new-year-title" type="text" maxlength="50" placeholder="e.g., Golden Horizons">
-        </div>
-        <div class="photo-input-group">
-          <label for="new-year-timeline">Timeline Subtitle</label>
-          <input id="new-year-timeline" type="text" maxlength="40" placeholder="e.g., New Memories">
-        </div>
-        <div class="photo-input-group">
-          <label for="new-year-bengali">Bengali Note (optional)</label>
-          <input id="new-year-bengali" type="text" maxlength="50" placeholder="e.g., নতুন অধ্যায়ের সূচনা">
-        </div>
-        <div class="photo-modal-actions">
-          <button id="cancel-new-year-modal" class="btn-gold-ghost btn-sm" type="button">Cancel</button>
-          <button type="submit" class="btn-gold-primary btn-sm">Create Year Chapter</button>
-        </div>
-      </form>
     </div>
   </div>
 
