@@ -3,7 +3,10 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="googlebot" content="noindex, nofollow, noimageindex">
+  <meta name="referrer" content="no-referrer">
   <title>The Eternal Birthday Journal — For Dearest Di</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,9 +19,72 @@
 
 <body class="landing-active">
   <!-- Background Music Element -->
-  <audio id="bg-music" loop>
+  <audio id="bg-music" preload="metadata" loop>
     <source src="./gilehriyaan.mp3" type="audio/mpeg">
   </audio>
+
+  <!-- Handwritten Calligraphic Opening Animation -->
+  <div id="opening-vellum" class="opening-vellum" role="dialog" aria-modal="true" aria-label="Birthday Journal Opening">
+    <div class="opening-vellum-grain" aria-hidden="true"></div>
+    <div class="opening-frame">
+      <div class="opening-lotus" aria-hidden="true">
+        <svg viewBox="0 0 120 52" fill="none">
+          <path class="open-ink-path" d="M60 6 C68 18, 68 32, 60 40 C52 32, 52 18, 60 6 Z" />
+          <path class="open-ink-path d2" d="M60 40 C48 34, 42 22, 44 12 C52 18, 56 28, 60 40 Z" />
+          <path class="open-ink-path d2" d="M60 40 C72 34, 78 22, 76 12 C68 18, 64 28, 60 40 Z" />
+          <path class="open-ink-path d3" d="M12 43 H46 M74 43 H108" />
+        </svg>
+      </div>
+      <div class="opening-script-stage">
+        <h1 class="opening-handwritten">DI,</h1>
+        <svg class="opening-underline-svg" viewBox="0 0 360 22" fill="none" aria-hidden="true">
+          <path class="opening-flourish-path" d="M14 14 Q180 4 346 13" />
+        </svg>
+      </div>
+      <p class="opening-subtitle">Every chapter held in ink, gratitude &amp; remembrance</p>
+      <div class="opening-seal-badge opening-pm-lockup" aria-hidden="true">
+        <div class="opening-pm-crest">
+          <span class="opening-pm-letters">PM</span>
+          <svg class="pm-over-glasses opening-glasses" viewBox="0 0 46 20" fill="none">
+            <defs>
+              <linearGradient id="openingGlasses3d" x1="0" y1="0" x2="46" y2="20" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8A611C" />
+                <stop offset="50%" stop-color="#C6A15B" />
+                <stop offset="100%" stop-color="#5B3B12" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="3" width="16" height="12" rx="4" fill="rgba(198,161,91,0.18)" stroke="url(#openingGlasses3d)" stroke-width="2" />
+            <rect x="28" y="3" width="16" height="12" rx="4" fill="rgba(198,161,91,0.18)" stroke="url(#openingGlasses3d)" stroke-width="2" />
+            <path d="M18 8 Q23 5.5 28 8" stroke="url(#openingGlasses3d)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <svg class="pm-over-paws opening-paws" viewBox="0 0 48 26" fill="none">
+            <defs>
+              <linearGradient id="openingPaw3d" x1="0" y1="0" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B66C50" />
+                <stop offset="60%" stop-color="#681B22" />
+                <stop offset="100%" stop-color="#38251D" />
+              </linearGradient>
+            </defs>
+            <g transform="translate(13, 16) rotate(-14)">
+              <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#openingPaw3d)" />
+              <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#openingPaw3d)" />
+              <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#openingPaw3d)" />
+              <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#openingPaw3d)" />
+              <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#openingPaw3d)" />
+            </g>
+            <g transform="translate(34, 10) rotate(-6) scale(0.84)">
+              <path d="M-5 2.3 C-5 -1.4, -1.8 -3.6, 0 -3.6 C1.8 -3.6, 5 -1.4, 5 2.3 C5 4.5, 2.7 5, 0 4.2 C-2.7 5, -5 4.5, -5 2.3 Z" fill="url(#openingPaw3d)" />
+              <ellipse cx="-5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(-20 -5.6 -4.8)" fill="url(#openingPaw3d)" />
+              <ellipse cx="-2" cy="-7" rx="1.6" ry="2.3" transform="rotate(-7 -2 -7)" fill="url(#openingPaw3d)" />
+              <ellipse cx="2" cy="-7" rx="1.6" ry="2.3" transform="rotate(7 2 -7)" fill="url(#openingPaw3d)" />
+              <ellipse cx="5.6" cy="-4.8" rx="1.6" ry="2.2" transform="rotate(20 5.6 -4.8)" fill="url(#openingPaw3d)" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <button id="skip-opening-btn" class="opening-skip-btn" type="button">Enter Journal →</button>
+  </div>
 
   <!-- Gentle Floating Petals / Ambient Container -->
   <div id="ambient-dust" aria-hidden="true"></div>
@@ -162,7 +228,7 @@
           <svg class="jnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20.5s-7.5-4.7-9.3-9A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 9.3 5.3c-1.8 4.3-9.3 9-9.3 9z" />
           </svg>
-          <span>Heartfelt Notes</span>
+          <span>Unspoken Words</span>
         </button>
 
         <button class="jnav-link" type="button" data-nav="about">
@@ -175,9 +241,10 @@
       </nav>
 
       <div class="header-actions">
-        <button id="landing-music-btn" class="music-pill-btn" type="button" aria-label="Toggle background music">
-          <span class="music-dot"></span>
-          <span class="music-label">Play Music</span>
+        <button id="landing-music-btn" class="music-vinyl-btn" type="button" aria-label="Toggle background music" aria-pressed="false">
+          <span class="vinyl-disc-mini" aria-hidden="true"></span>
+          <span class="vinyl-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label">Gilehriyaan</span>
         </button>
       </div>
     </header>
@@ -367,7 +434,7 @@
       <div class="about-vellum-card">
         <div class="about-lotus-mark" aria-hidden="true">❋</div>
         <div class="about-actions">
-          <button id="about-open-notes" class="btn-journal-burgundy" type="button">Open Heartfelt Notes →</button>
+          <button id="about-open-notes" class="btn-journal-burgundy" type="button">Open Unspoken Words →</button>
         </div>
         <p class="about-signature">
           — Preserved with love &amp; respect —<br>
@@ -388,7 +455,11 @@
     <div class="bar-2026">
       <button id="back-from-2026" class="pill-nav-btn" type="button">← Back to Years</button>
       <div class="bar-2026-right">
-        <button id="music-btn-2026" class="pill-nav-btn" type="button">♪ Music</button>
+        <button id="music-btn-2026" class="music-vinyl-btn is-2026-theme" type="button" aria-label="Toggle background music" aria-pressed="false">
+          <span class="vinyl-disc-mini" aria-hidden="true"></span>
+          <span class="vinyl-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label">Gilehriyaan</span>
+        </button>
       </div>
     </div>
 
@@ -475,36 +546,42 @@
   <div id="experience-2027" class="experience-2027 hidden">
     <div class="bg-2027" aria-hidden="true"></div>
 
-    <!-- Sleek Top Interface Bar -->
+    <!-- Chapter Bookmark Index Navigation -->
     <nav class="nav-2027" aria-label="2027 Birthday Navigation">
       <button id="back-from-2027" class="nav-2027-back" type="button">
-        <span>←</span>
-        <span class="back-text">Back to Years</span>
+        <span aria-hidden="true">←</span>
+        <span class="back-text">Years</span>
       </button>
 
       <div class="nav-2027-tabs" role="tablist">
         <button class="tab-2027 active" data-tab="celebration" role="tab" aria-selected="true">
-          <span class="tab-num">01</span> Birthday Celebration
+          <span class="tab-num">I</span>
+          <span class="tab-title">Celebration</span>
         </button>
         <button class="tab-2027" data-tab="letter" role="tab" aria-selected="false">
-          <span class="tab-num">02</span> Personal Letter
+          <span class="tab-num">II</span>
+          <span class="tab-title">Letter</span>
         </button>
         <button class="tab-2027" data-tab="blessings" role="tab" aria-selected="false">
-          <span class="tab-num">03</span> Six Blessings
+          <span class="tab-num">III</span>
+          <span class="tab-title">Blessings</span>
         </button>
         <button class="tab-2027" data-tab="lookbook" role="tab" aria-selected="false">
-          <span class="tab-num">04</span> Memory Lookbook
+          <span class="tab-num">IV</span>
+          <span class="tab-title">Lookbook</span>
         </button>
         <button class="tab-2027" data-tab="lanterns" role="tab" aria-selected="false">
-          <span class="tab-num">05</span> Wish Lanterns
+          <span class="tab-num">V</span>
+          <span class="tab-title">Lanterns</span>
         </button>
       </div>
 
       <div class="nav-2027-right">
-        <button id="goto-notes-from-2027" class="nav-2027-back" type="button">Heartfelt Notes</button>
-        <button id="music-btn-2027" class="music-pill-btn" type="button">
-          <span class="music-dot"></span>
-          <span class="music-label">Play Music</span>
+        <button id="goto-notes-from-2027" class="nav-2027-back nav-notes-chip" type="button">Unspoken Words</button>
+        <button id="music-btn-2027" class="music-vinyl-btn" type="button" aria-label="Toggle background music" aria-pressed="false">
+          <span class="vinyl-disc-mini" aria-hidden="true"></span>
+          <span class="vinyl-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label">Gilehriyaan</span>
         </button>
       </div>
     </nav>
@@ -861,20 +938,25 @@
        ========================================================= -->
   <div id="experience-notes" class="experience-archive hidden">
     <header class="archive-topbar">
-      <button id="back-from-notes" class="nav-2027-back" type="button">← Back to Years</button>
+      <button id="back-from-notes" class="nav-2027-back" type="button">← Years</button>
       <div class="archive-topbar-center">
         <span class="ornate-kicker">GRATITUDE &amp; REMEMBRANCE</span>
-        <h2 class="archive-main-heading">Heartfelt Notes</h2>
+        <h2 class="archive-main-heading">Unspoken Words</h2>
       </div>
       <div class="archive-topbar-actions">
-        <button id="music-btn-notes" class="music-pill-btn" type="button">
-          <span class="music-dot"></span>
-          <span class="music-label">Play Music</span>
+        <button id="music-btn-notes" class="music-vinyl-btn" type="button" aria-label="Toggle background music" aria-pressed="false">
+          <span class="vinyl-disc-mini" aria-hidden="true"></span>
+          <span class="vinyl-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="music-label">Gilehriyaan</span>
         </button>
       </div>
     </header>
 
     <div class="notes-shell">
+      <blockquote class="notes-quote-banner">
+        <p>Some people become a beautiful chapter.<br>You became the story.</p>
+      </blockquote>
+
       <!-- Dedicated Tributes -->
       <div class="notes-tributes-grid">
         <article class="tribute-vellum-card">
@@ -998,6 +1080,77 @@
       </div>
     </div>
   </div>
+
+  <!-- Bottom-Right Keepsake Dock (Personal Guide + Vinyl Audio) -->
+  <div class="keepsake-floating-corner">
+    <button id="guide-fab-btn" class="guide-fab-btn" type="button" aria-label="Ask Journal Guide" aria-expanded="false" aria-controls="journal-ai-drawer">
+      <span class="guide-fab-emblem" aria-hidden="true">✦</span>
+      <span class="guide-fab-label">Ask Di's Guide</span>
+    </button>
+
+    <aside id="vinyl-audio-dock" class="vinyl-audio-dock is-collapsed" aria-label="Journal Music Player">
+      <button id="vinyl-dock-toggle" class="vinyl-dock-play" type="button" aria-label="Play or pause Gilehriyaan" aria-pressed="false">
+        <span class="vinyl-disc-large" aria-hidden="true">
+          <span class="vinyl-disc-core"></span>
+        </span>
+        <span class="vinyl-play-glyph" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="vinyl-dock-meta">
+        <div class="vinyl-dock-title-row">
+          <span class="vinyl-track-name">Gilehriyaan</span>
+          <span class="vinyl-track-sub" id="vinyl-status-text">Paused</span>
+        </div>
+        <div class="vinyl-progress-track" aria-hidden="true">
+          <div id="vinyl-progress-fill" class="vinyl-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="vinyl-dock-controls">
+        <button id="vinyl-mute-btn" class="vinyl-icon-btn" type="button" aria-label="Mute or unmute music" aria-pressed="false" title="Mute / Unmute">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path class="vol-wave" d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path class="vol-wave" d="M18.5 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+        </button>
+        <button id="vinyl-dock-collapse" class="vinyl-icon-btn" type="button" aria-label="Expand or minimize player" aria-expanded="false" title="Toggle player details">
+          <span aria-hidden="true">‹</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Personal AI Companion Chat Drawer -->
+  <section id="journal-ai-drawer" class="journal-ai-drawer hidden" role="dialog" aria-label="Di's Personal Journal Companion">
+    <header class="guide-drawer-head">
+      <div class="guide-head-brand">
+        <span class="guide-head-seal" aria-hidden="true">✦</span>
+        <div>
+          <span class="guide-kicker">KEEPSAKE COMPANION</span>
+          <h3 class="guide-title">Di's Personal Guide</h3>
+        </div>
+      </div>
+      <div class="guide-head-btns">
+        <button id="guide-clear-btn" class="guide-head-action" type="button" title="Reset chat">Reset</button>
+        <button id="guide-close-btn" class="guide-close-btn" type="button" aria-label="Close guide">✕</button>
+      </div>
+    </header>
+
+    <div id="guide-messages" class="guide-messages" aria-live="polite"></div>
+
+    <div class="guide-quick-chips" aria-label="Suggested questions">
+      <button class="guide-chip" type="button" data-guide-q="What is inside this journal?">What's inside?</button>
+      <button class="guide-chip" type="button" data-guide-q="Tell me about 2026 vs 2027">2026 &amp; 2027</button>
+      <button class="guide-chip" type="button" data-guide-q="Where are the letters and poems?">Letters</button>
+      <button class="guide-chip" type="button" data-guide-q="Is everything private?">Privacy</button>
+    </div>
+
+    <form id="guide-form" class="guide-form">
+      <input id="guide-input" type="text" maxlength="180" placeholder="Ask anything about this journal..." autocomplete="off">
+      <button class="guide-send-btn" type="submit" aria-label="Send question">Ask →</button>
+    </form>
+  </section>
 
   <script type="module" src="./main.js"></script>
 </body>

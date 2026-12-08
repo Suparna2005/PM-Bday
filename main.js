@@ -15,8 +15,44 @@ import {
   undoLastDelete
 } from './photoStore.js';
 import { init2027Experience } from './wish2027.js';
+import { initJournalGuide } from './journalGuide.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // ---------- Handwritten Opening Animation ----------
+  const openingVellum = document.getElementById('opening-vellum');
+  const skipOpeningBtn = document.getElementById('skip-opening-btn');
+  let openingDismissed = false;
+  let openingTimer = null;
+
+  function dismissOpening(instant = false) {
+    if (!openingVellum || openingDismissed) return;
+    openingDismissed = true;
+    clearTimeout(openingTimer);
+    if (instant) {
+      openingVellum.classList.add('hidden');
+      return;
+    }
+    openingVellum.classList.add('is-leaving');
+    setTimeout(() => {
+      openingVellum.classList.add('hidden');
+    }, 850);
+  }
+
+  if (openingVellum) {
+    if (prefersReducedMotion) {
+      dismissOpening(true);
+    } else {
+      openingTimer = setTimeout(() => dismissOpening(false), 3200);
+      skipOpeningBtn?.addEventListener('click', () => dismissOpening(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !openingDismissed) dismissOpening(false);
+      });
+    }
+  }
+
   // ---------- 3D Reversible PM Monogram ----------
   const pm3dBtn = document.getElementById('pm-3d-btn');
   pm3dBtn?.addEventListener('click', () => {
@@ -75,7 +111,12 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.className = 'logo-picker-thumb';
       if (item.id === activeId) btn.classList.add('is-active');
       btn.title = item.caption || 'Set as logo';
-      btn.innerHTML = `<img src="${item.src}" alt="${item.caption || 'Portrait option'}">`;
+      const thumbImg = document.createElement('img');
+      thumbImg.src = item.src;
+      thumbImg.alt = item.caption || 'Portrait option';
+      thumbImg.loading = 'lazy';
+      thumbImg.decoding = 'async';
+      btn.appendChild(thumbImg);
       btn.addEventListener('click', () => setLogoFromGallery(item.id));
       logoGalleryPicker.appendChild(btn);
     });
@@ -162,13 +203,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const ambientDustContainer = document.getElementById('ambient-dust');
   const cursorTrail = document.getElementById('cursor-trail');
 
-  // ---------- Gentle Floating Petals Spawner ----------
+  // ---------- Gentle Floating Petals Spawner (Performance Aware) ----------
   function createFloatingPetals() {
-    if (!ambientDustContainer) return;
-    for (let i = 0; i < 22; i++) {
+    if (!ambientDustContainer || prefersReducedMotion) return;
+    const count = window.innerWidth <= 768 ? 8 : 14;
+    for (let i = 0; i < count; i++) {
       const petal = document.createElement('div');
       petal.className = 'dust';
-      const size = Math.random() * 6 + 4 + 'px';
+      const size = Math.random() * 5 + 4 + 'px';
       petal.style.width = size;
       petal.style.height = size;
       petal.style.left = Math.random() * 100 + 'vw';
@@ -179,26 +221,70 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   createFloatingPetals();
 
-  // ---------- Subtle Parallax & Ink Motes ----------
-  document.addEventListener('mousemove', (e) => {
-    const rawX = (window.innerWidth / 2 - e.clientX) / 45;
-    const rawY = (window.innerHeight / 2 - e.clientY) / 45;
-    const xAxis = Math.max(-10, Math.min(10, rawX));
-    const yAxis = Math.max(-10, Math.min(10, rawY));
-    document.documentElement.style.setProperty('--tiltX', `${xAxis}deg`);
-    document.documentElement.style.setProperty('--tiltY', `${-yAxis}deg`);
-
-    if (Math.random() > 0.72 && cursorTrail) {
-      const mote = document.createElement('div');
-      mote.className = 'cursor-heart';
-      mote.style.left = (e.clientX - 3) + 'px';
-      mote.style.top = (e.clientY - 3) + 'px';
-      cursorTrail.appendChild(mote);
-      setTimeout(() => mote.remove(), 700);
-    }
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('is-anim-paused', document.hidden);
   });
 
-  // ---------- Shared Background Music Controller ----------
+  // ---------- Subtle Parallax & Ink Motes (Desktop Fine Pointer Only) ----------
+  if (isFinePointer && !prefersReducedMotion) {
+    let parallaxRaf = null;
+    let pendingTiltX = 0;
+    let pendingTiltY = 0;
+
+    document.addEventListener(
+      'mousemove',
+      (e) => {
+        const rawX = (window.innerWidth / 2 - e.clientX) / 45;
+        const rawY = (window.innerHeight / 2 - e.clientY) / 45;
+        pendingTiltX = Math.max(-10, Math.min(10, rawX));
+        pendingTiltY = Math.max(-10, Math.min(10, rawY));
+
+        if (!parallaxRaf) {
+          parallaxRaf = requestAnimationFrame(() => {
+            document.documentElement.style.setProperty('--tiltX', `${pendingTiltX}deg`);
+            document.documentElement.style.setProperty('--tiltY', `${-pendingTiltY}deg`);
+            parallaxRaf = null;
+          });
+        }
+
+        if (Math.random() > 0.78 && cursorTrail) {
+          const mote = document.createElement('div');
+          mote.className = 'cursor-heart';
+          mote.style.left = (e.clientX - 3) + 'px';
+          mote.style.top = (e.clientY - 3) + 'px';
+          cursorTrail.appendChild(mote);
+          setTimeout(() => mote.remove(), 700);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // ---------- Subtle Paper & Ink Scroll Reveals ----------
+  const revealTargets = document.querySelectorAll(
+    '.section-ornate-heading, .book-card, .timeline-node, .scrapbook-card, .about-vellum-card, .notes-quote-banner, .tribute-vellum-card, .pinned-note-card'
+  );
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal-on-scroll');
+      revealObs.observe(el);
+    });
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // ---------- Redesigned Vintage Vinyl Audio Controller ----------
   const bgMusic = document.getElementById('bg-music');
   const musicBtns = [
     document.getElementById('landing-music-btn'),
@@ -207,17 +293,42 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('music-btn-notes')
   ].filter(Boolean);
 
+  const vinylDock = document.getElementById('vinyl-audio-dock');
+  const vinylDockToggle = document.getElementById('vinyl-dock-toggle');
+  const vinylStatusText = document.getElementById('vinyl-status-text');
+  const vinylProgressFill = document.getElementById('vinyl-progress-fill');
+  const vinylMuteBtn = document.getElementById('vinyl-mute-btn');
+  const vinylDockCollapse = document.getElementById('vinyl-dock-collapse');
+
   function syncMusicButtons() {
-    const isPlaying = bgMusic && !bgMusic.paused;
+    const isPlaying = Boolean(bgMusic && !bgMusic.paused);
+    const isMuted = Boolean(bgMusic && bgMusic.muted);
+
     musicBtns.forEach((btn) => {
       btn.classList.toggle('is-playing', isPlaying);
+      btn.setAttribute('aria-pressed', String(isPlaying));
       const label = btn.querySelector('.music-label');
       if (label) {
-        label.textContent = isPlaying ? 'Pause Music' : 'Play Music';
-      } else {
-        btn.textContent = isPlaying ? '♪ Pause' : '♪ Music';
+        label.textContent = isPlaying ? 'Playing' : 'Gilehriyaan';
       }
     });
+
+    if (vinylDock) {
+      vinylDock.classList.toggle('is-playing', isPlaying);
+    }
+    if (vinylDockToggle) {
+      vinylDockToggle.setAttribute('aria-pressed', String(isPlaying));
+      const glyph = vinylDockToggle.querySelector('.vinyl-play-glyph');
+      if (glyph) glyph.textContent = isPlaying ? '❚❚' : '▶';
+    }
+    if (vinylStatusText) {
+      if (isMuted) vinylStatusText.textContent = 'Muted';
+      else vinylStatusText.textContent = isPlaying ? 'Playing' : 'Paused';
+    }
+    if (vinylMuteBtn) {
+      vinylMuteBtn.classList.toggle('is-muted', isMuted);
+      vinylMuteBtn.setAttribute('aria-pressed', String(isMuted));
+    }
   }
 
   function startMusicAt(seconds = 16) {
@@ -227,7 +338,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bgMusic.currentTime < 1) {
         bgMusic.currentTime = seconds;
       }
-      bgMusic.play().then(syncMusicButtons).catch((e) => console.log('Audio error:', e));
+      bgMusic.play().then(() => {
+        vinylDock?.classList.remove('is-collapsed');
+        vinylDockCollapse?.setAttribute('aria-expanded', 'true');
+        syncMusicButtons();
+      }).catch((e) => console.log('Audio error:', e));
     }
   }
 
@@ -242,8 +357,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   musicBtns.forEach((btn) => btn.addEventListener('click', toggleMusic));
+  vinylDockToggle?.addEventListener('click', toggleMusic);
+  vinylMuteBtn?.addEventListener('click', () => {
+    if (!bgMusic) return;
+    bgMusic.muted = !bgMusic.muted;
+    syncMusicButtons();
+  });
+  vinylDockCollapse?.addEventListener('click', () => {
+    if (!vinylDock) return;
+    const collapsed = vinylDock.classList.toggle('is-collapsed');
+    vinylDockCollapse.setAttribute('aria-expanded', String(!collapsed));
+  });
+
   bgMusic?.addEventListener('play', syncMusicButtons);
   bgMusic?.addEventListener('pause', syncMusicButtons);
+  bgMusic?.addEventListener('timeupdate', () => {
+    if (!bgMusic || !bgMusic.duration || !vinylProgressFill) return;
+    const pct = Math.min(100, Math.max(0, (bgMusic.currentTime / bgMusic.duration) * 100));
+    vinylProgressFill.style.width = `${pct.toFixed(1)}%`;
+  });
+  syncMusicButtons();
 
   // ---------- Shared Undo Toast & Add Photo Modal ----------
   const toastEl = document.getElementById('gallery-toast');
@@ -420,9 +553,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (removed) notifyDeleted(removed.caption);
       });
 
-      const pic = document.createElement('div');
+      const pic = document.createElement('img');
       pic.className = 'pic';
-      pic.style.backgroundImage = `url('${item.src}')`;
+      pic.src = item.src;
+      pic.alt = item.caption || 'Cherished memory';
+      pic.loading = 'lazy';
+      pic.decoding = 'async';
 
       const caption = document.createElement('div');
       caption.className = 'polaroid-caption';
@@ -812,6 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
     expNotes.classList.remove('hidden');
     ambientDustContainer.style.opacity = '0.6';
     document.body.className = 'mode-notes';
+    expNotes?.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-visible'));
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -859,4 +996,14 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('back-from-2026')?.addEventListener('click', () => showLanding());
   document.getElementById('back-from-2027')?.addEventListener('click', () => showLanding());
   document.getElementById('back-from-notes')?.addEventListener('click', () => showLanding());
+
+  // ---------- Di's Personal Journal AI Guide ----------
+  initJournalGuide({
+    openYear2026,
+    openYear2027,
+    openHeartfeltNotes,
+    toggleMusic,
+    openLogoStudio,
+    openAddPhotoModal
+  });
 });

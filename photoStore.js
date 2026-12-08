@@ -7,7 +7,7 @@ import photo6 from './photo6.jpg';
 import photo7 from './photo7.jpeg';
 import photo8 from './photo8.jpg';
 import photo9 from './photo9.jpg';
-import photo10 from './photo10.png';
+import photo10 from './photo10.jpg';
 
 const STORAGE_KEY = 'di_birthday_photos_v1';
 const LOGO_STORAGE_KEY = 'di_birthday_logo_v1';

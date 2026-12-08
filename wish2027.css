@@ -5,8 +5,9 @@
 .experience-archive {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  background-color: #F7EBDD;
+  background-color: var(--ivory);
   background-image:
     radial-gradient(circle at 15% 15%, rgba(198, 161, 91, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(182, 108, 80, 0.1) 0%, transparent 45%),
@@ -16,7 +17,7 @@
       transparent 35px,
       rgba(56, 37, 29, 0.024) 36px
     );
-  color: #38251D;
+  color: var(--brown);
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -33,7 +34,7 @@
 }
 
 /* =========================================================
-   TOP NAVIGATION BAR (2027)
+   CHAPTER BOOKMARK INDEX NAVIGATION (2027)
    ========================================================= */
 .nav-2027 {
   position: sticky;
@@ -42,46 +43,52 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 12px clamp(16px, 4vw, 40px);
-  background: rgba(247, 235, 221, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(198, 161, 91, 0.45);
-  box-shadow: 0 4px 16px rgba(56, 37, 29, 0.06);
+  gap: 12px;
+  padding: 10px var(--gutter-x) 13px;
+  background: linear-gradient(180deg, rgba(251, 244, 235, 0.98) 0%, rgba(247, 235, 221, 0.96) 100%);
+  border-bottom: 1.5px solid var(--antique-gold);
+  box-shadow:
+    inset 0 -3px 0 rgba(104, 27, 34, 0.1),
+    0 6px 18px rgba(56, 37, 29, 0.07);
 }
 
 .nav-2027-back {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-height: 42px;
   padding: 8px 14px;
-  border-radius: 999px;
-  background: #FBF4EB;
-  border: 1px solid rgba(198, 161, 91, 0.6);
-  color: #681B22;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.78rem;
+  border-radius: 6px;
+  background: var(--ivory-card);
+  border: 1px solid var(--border-hairline);
+  border-bottom: 2px solid var(--antique-gold);
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav-2027-back:hover {
-  background: #681B22;
-  color: #F7EBDD;
-  border-color: #681B22;
+  background: var(--burgundy);
+  color: var(--ivory);
+  border-color: var(--burgundy);
 }
 
 .nav-2027-tabs {
   display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: #EFE0CC;
-  border: 1px solid rgba(198, 161, 91, 0.45);
+  align-items: stretch;
+  gap: 5px;
+  padding: 5px 6px 6px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--ivory-aged) 0%, #E7D5BA 100%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 2px 5px rgba(56, 37, 29, 0.06);
   overflow-x: auto;
+  scroll-snap-type: x proximity;
   max-width: 100%;
   scrollbar-width: none;
 }
@@ -91,44 +98,52 @@
 .tab-2027 {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px 14px 12px;
+  border-radius: 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
   border: none;
-  background: transparent;
-  color: rgba(56, 37, 29, 0.74);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
+  background: var(--ivory-ribbon);
+  color: #4E372B;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
   white-space: nowrap;
+  scroll-snap-align: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background 0.22s ease, color 0.22s ease;
 }
 
 .tab-2027 .tab-num {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-style: italic;
-  font-size: 0.92rem;
-  color: #B66C50;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--burgundy);
 }
 
 .tab-2027:hover {
-  color: #681B22;
+  background: #C1A786;
+  color: var(--brown);
 }
 
 .tab-2027.active {
-  background: #681B22;
-  color: #F7EBDD;
+  background: var(--burgundy-soft);
+  color: var(--ivory-card);
+  font-weight: 600;
 }
 
 .tab-2027.active .tab-num {
-  color: #DFC285;
+  color: var(--gold-soft);
 }
 
 .nav-2027-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 /* =========================================================
@@ -145,9 +160,9 @@
 .panel-2027 {
   display: none;
   width: 100%;
-  max-width: 1140px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: clamp(28px, 5vw, 52px) clamp(20px, 4vw, 40px) 64px;
+  padding: clamp(28px, 5vw, 48px) var(--gutter-x) 84px;
   animation: panelFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -589,31 +604,38 @@
 }
 
 .stationery-salutation {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(2.4rem, 4.5vw, 3.2rem);
-  color: #681B22;
+  font-family: var(--font-hand);
+  font-size: clamp(2.5rem, 4.8vw, 3.4rem);
+  font-weight: 700;
+  color: var(--burgundy);
 }
 
 .stationery-body p {
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 1.24rem;
   line-height: 1.75;
-  color: #38251D;
+  color: var(--brown);
   margin-bottom: 20px;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: inkFadeIn 0.7s ease 0.22s forwards;
 }
 
 .stationery-verse {
   margin: 24px 0;
   padding: 22px 26px;
   border-radius: 6px;
-  background: #EFE0CC;
-  border-left: 3px solid #681B22;
-  border-right: 3px solid #C6A15B;
-  font-family: 'Caveat', cursive;
-  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+  background: var(--ivory-aged);
+  border-left: 3px solid var(--burgundy);
+  border-right: 3px solid var(--antique-gold);
+  font-family: var(--font-hand);
+  font-size: clamp(1.38rem, 2.4vw, 1.68rem);
   line-height: 1.55;
-  color: #681B22;
+  color: var(--burgundy);
   text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  animation: inkFadeIn 0.75s ease 0.42s forwards;
 }
 
 .stationery-footer {
@@ -634,13 +656,14 @@
 
 .sig-pre {
   font-size: 0.82rem;
-  color: rgba(56, 37, 29, 0.68);
+  color: var(--brown-muted);
 }
 
 .sig-name {
-  font-family: 'Dancing Script', cursive;
-  font-size: 2.2rem;
-  color: #681B22;
+  font-family: var(--font-hand);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--burgundy);
 }
 
 /* =========================================================
@@ -970,10 +993,15 @@
   transition: all 0.2s ease;
 }
 
-.lightbox-close { top: 22px; right: 24px; width: 44px; height: 44px; font-size: 1.1rem; }
-.lightbox-nav { top: 50%; transform: translateY(-50%); width: 48px; height: 48px; font-size: 1.8rem; }
-.lightbox-nav.prev { left: 20px; }
-.lightbox-nav.next { right: 20px; }
+.lightbox-close { top: max(16px, env(safe-area-inset-top)); right: 16px; width: 46px; height: 46px; font-size: 1.15rem; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.8rem; }
+.lightbox-nav.prev { left: 16px; }
+.lightbox-nav.next { right: 16px; }
+
+.lookbook-delete-btn {
+  width: 34px;
+  height: 34px;
+}
 
 .lightbox-close:hover,
 .lightbox-nav:hover {
@@ -1119,11 +1147,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 14px clamp(16px, 4vw, 44px);
-  background: rgba(247, 235, 221, 0.95);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(198, 161, 91, 0.45);
+  gap: 14px;
+  padding: 10px var(--gutter-x) 13px;
+  background: linear-gradient(180deg, rgba(251, 244, 235, 0.98) 0%, rgba(247, 235, 221, 0.96) 100%);
+  border-bottom: 1.5px solid var(--antique-gold);
+  box-shadow:
+    inset 0 -3px 0 rgba(104, 27, 34, 0.1),
+    0 6px 18px rgba(56, 37, 29, 0.07);
 }
 
 .archive-topbar-center {
@@ -1131,16 +1161,39 @@
 }
 
 .archive-main-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-  color: #681B22;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--burgundy);
 }
 
 .notes-shell {
   width: 100%;
-  max-width: 1080px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 36px clamp(16px, 4vw, 36px) 72px;
+  padding: 36px var(--gutter-x) 88px;
+}
+
+.notes-quote-banner {
+  margin: 0 auto 38px;
+  padding: 26px clamp(20px, 4vw, 44px);
+  max-width: 780px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--ivory-parchment) 0%, var(--ivory-parchment-deep) 100%);
+  border-top: 1px solid rgba(198, 161, 91, 0.72);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.72);
+  border-radius: 6px;
+  box-shadow: var(--shadow-soft);
+}
+
+.notes-quote-banner p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.38rem, 2.6vw, 1.9rem);
+  line-height: 1.5;
+  color: var(--brown-warm);
+  letter-spacing: 0.015em;
 }
 
 .notes-tributes-grid {
@@ -1255,12 +1308,14 @@
 
 .photo-modal-card {
   width: min(500px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
   border-radius: 14px;
-  padding: 28px;
-  background: #FBF4EB;
-  border: 1.5px solid #C6A15B;
+  padding: clamp(20px, 4vw, 28px);
+  background: var(--ivory-card);
+  border: 1.5px solid var(--antique-gold);
   box-shadow: 0 24px 60px rgba(25, 10, 8, 0.45);
-  color: #38251D;
+  color: var(--brown);
   animation: panelFadeUp 0.25s ease-out;
 }
 
@@ -1575,7 +1630,16 @@
 /* =========================================================
    RESPONSIVE ADJUSTMENTS
    ========================================================= */
-@media (max-width: 920px) {
+@media (max-width: 960px) {
+  .nav-2027 {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+  .nav-2027-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
   .celebration-grid,
   .archive-sections-grid {
     grid-template-columns: 1fr;
@@ -1598,23 +1662,34 @@
 
 @media (max-width: 680px) {
   .nav-2027 {
-    flex-wrap: wrap;
-    padding: 12px 14px;
+    padding: 10px 14px 12px;
   }
-  .nav-2027-tabs {
-    order: 3;
-    width: 100%;
+  .tab-2027 {
+    padding: 8px 11px 11px;
+    font-size: 0.72rem;
   }
   .blessings-grid {
     grid-template-columns: 1fr;
   }
-  .back-text {
-    display: none;
+  .lookbook-grid {
+    grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+    gap: 14px;
   }
   .lantern-form,
   .archive-inline-form {
     flex-direction: column;
   }
+  .lightbox-frame {
+    max-width: 94vw;
+  }
   .lightbox-nav.prev { left: 8px; }
   .lightbox-nav.next { right: 8px; }
+  .archive-topbar {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .archive-topbar .nav-2027-back {
+    padding: 8px 10px;
+    font-size: 0.72rem;
+  }
 }

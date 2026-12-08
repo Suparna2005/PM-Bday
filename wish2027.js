@@ -219,6 +219,7 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
       img.src = item.src;
       img.alt = item.caption || 'Memory portrait';
       img.loading = 'lazy';
+      img.decoding = 'async';
 
       const idxBadge = document.createElement('span');
       idxBadge.className = 'lookbook-index';
@@ -281,6 +282,32 @@ export function init2027Experience({ openAddPhotoModal, notifyDeleted }) {
     if (e.key === 'ArrowLeft') renderLightbox(currentLightboxIdx - 1);
     if (e.key === 'ArrowRight') renderLightbox(currentLightboxIdx + 1);
   });
+
+  // Mobile Touch Swipe Navigation in Lookbook Lightbox
+  let touchStartX = 0;
+  let touchStartY = 0;
+  lightbox?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
+  lightbox?.addEventListener(
+    'touchend',
+    (e) => {
+      if (!lightbox || lightbox.classList.contains('hidden') || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) renderLightbox(currentLightboxIdx + 1);
+        else renderLightbox(currentLightboxIdx - 1);
+      }
+    },
+    { passive: true }
+  );
 
   // ---------- 05: Calm Night Sky Wish Lanterns ----------
   lanternController = setupLanternSky();
@@ -451,6 +478,16 @@ function setupLanternSky() {
 
   window.addEventListener('resize', () => {
     if (running) resizeCanvas();
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (!running) return;
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !rafId) {
+      rafId = requestAnimationFrame(drawFrame);
+    }
   });
 
   return {
